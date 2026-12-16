@@ -55,3 +55,7 @@ dotnet run --project tests/windows/Luoshu.LogicChecks.csproj
 ```
 
 Native networking, recovery, installation and removal require a Windows test machine. See the [Windows build guide](packaging/windows/BUILD.md).
+
+### Schema checks
+
+With Python and jsonschema 4.18+ installed, run `python3 tests/check_contracts.py`. Keep the [profile example](shared/fixtures/profile.json) free of local interface identifiers and credentials. [Native CI](.github/workflows/checks.yml) covers both platform builds and offline checks. Signing identities are only used outside CI.

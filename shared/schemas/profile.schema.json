@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LuoShift normalized profile policy v1",
+  "description": "Portable policy fields. Adapters supply OS bindings and preserve their own storage formats.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "name", "wifiFirst", "tun", "proxyMode", "vpns"],
+  "properties": {
+    "version": {"const": 1},
+    "name": {"type": "string", "minLength": 1, "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$"},
+    "wifiFirst": {"type": "boolean"},
+    "tun": {"$ref": "#/$defs/action"},
+    "proxyMode": {"enum": ["keep", "rule", "global", "direct"]},
+    "vpns": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$", "not": {"enum":["wired","wifi","auto","always","internet"]}},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["control", "action"],
+        "properties": {
+          "control": {"enum": ["managed", "observed"]},
+          "action": {"$ref": "#/$defs/action"}
+        },
+        "if": {"properties": {"control":{"const":"observed"}}},
+        "then": {"properties": {"action":{"const":"keep"}}}
+      }
+    }
+  },
+  "$defs": {"action": {"enum": ["keep", "off", "on"]}}
+}

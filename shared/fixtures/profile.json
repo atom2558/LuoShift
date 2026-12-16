@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "Office",
+  "wifiFirst": true,
+  "tun": "off",
+  "proxyMode": "rule",
+  "vpns": {
+    "primary": {"control": "managed", "action": "on"},
+    "external": {"control": "observed", "action": "keep"}
+  }
+}
