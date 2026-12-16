@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import plistlib
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -118,7 +119,10 @@ class RecoveryActionsTests(unittest.TestCase):
         restore.assert_not_called()
 
     def default_patches(self, **overrides):
-        values = {"network_dns.sync": None, "app_routing.stop_relays": None,
+        # These tests simulate the controller's write result. Its constructor
+        # must not discover a real FlClash profile in the developer's home.
+        values = {"app_routing.Controller": SimpleNamespace(url="http://127.0.0.1:1", secret=""),
+                  "network_dns.sync": None, "app_routing.stop_relays": None,
                   "app_routing.remove_overlay": None, "network_scenes.Clash.set_state": None,
                   "app_routing.session_snapshot": {"version": 1, "runtime": {}},
                   "network_scenes.capture_proxy_preferences": self.original["rawProxyPreferences"],
