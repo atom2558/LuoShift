@@ -42,7 +42,22 @@ elif [[ "$mode" == --signed ]]; then
     echo "Developer ID 签名候选包，尚未完成 Apple 公证。" > "$folder/版本说明.txt"
 fi
 runtime="$folder/络枢.app/Contents/Resources/Runtime/bin/python3.13"
-"$runtime" -B -s -m unittest discover -s . -p 'test_*.py' 2>&1 | tee "$out/verification/0.5.0-rc.1/arm64-tests.log"
+# A hardened interpreter must exercise the signed library inside its own bundle.
+# Import the packaged engine before unittest adds the source test directory.
+"$runtime" -IB - "$folder/络枢.app/Contents/Resources" <<'PYTEST' 2>&1 | tee "$out/verification/0.5.0-rc.1/engine-tests.log"
+from pathlib import Path
+import sys
+import unittest
+
+resources = Path(sys.argv[1]).resolve()
+sys.path.insert(0, str(resources))
+import network_scenes as engine
+
+assert engine._core_path() == resources.parent / "Frameworks/libluoshift_core.dylib"
+suite = unittest.defaultTestLoader.discover(".")
+if not suite.countTestCases() or not unittest.TextTestRunner().run(suite).wasSuccessful():
+    raise SystemExit(1)
+PYTEST
 if [[ "$mode" == --notarize ]]; then
     "$runtime" -IB Tests/BundleSmoke.py "$folder"
     ditto -c -k --sequesterRsrc --keepParent "$folder" "$work/submission.zip"
