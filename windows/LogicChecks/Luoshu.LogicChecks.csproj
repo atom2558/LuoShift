@@ -8,6 +8,7 @@
     <NoWarn>$(NoWarn);CA1416</NoWarn>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="../../core/fixtures/probes.json" LogicalName="LuoShift.ProbeCases" />
     <Compile Include="../Luoshu/*.cs" Exclude="../Luoshu/Program.cs;../Luoshu/MainForm*.cs;../Luoshu/PermissionTest.cs" />
     <EmbeddedResource Include="../Luoshu/Translations.json" LogicalName="Luoshu.Translations.json" />
     <PackageReference Include="YamlDotNet" Version="18.1.0" />

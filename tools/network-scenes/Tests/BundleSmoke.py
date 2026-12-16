@@ -35,12 +35,25 @@ def call(resources, action, directory, payload=None):
     return response
 
 
+def verify_core(resources):
+    library = resources.parent / "Frameworks/libluoshift_core.dylib"
+    assert library.read_bytes() == (main / "Contents/Frameworks" / library.name).read_bytes()
+    execute([resources / "Runtime/bin/python3.13", "-IB", "-c", """
+import sys
+sys.path.insert(0, sys.argv[1])
+import network_scenes as engine
+assert engine._rule_core().luoshift_abi_version() == 1
+assert engine.probe_dependency({"url":"http://localhost", "dependency":"auto"}, {}) == "always"
+""", resources])
+    return library
+
+
 def verify(bundle):
     content = bundle / "Contents"
     app_info = plistlib.loads((content / "Info.plist").read_bytes())
     assert app_info["LSMinimumSystemVersion"] == "13.0"
-    assert app_info["CFBundleShortVersionString"] == "0.4.0"
-    assert app_info["CFBundleVersion"] == "4006"
+    assert app_info["CFBundleShortVersionString"] == "0.5.0"
+    assert app_info["CFBundleVersion"] == "5000"
     label = "local.cofl.network-scenes.network-helper"
     job = content / "Library/LaunchDaemons" / (label + ".plist")
     daemon = content / "MacOS/LuoshuNetworkHelper"
@@ -89,7 +102,7 @@ def verify(bundle):
     assert not list(resources.glob("*.json"))
     for code in resources.glob("*.py"):
         assert code.read_bytes() == (Path(__file__).resolve().parents[1] / code.name).read_bytes()
-    libs = [binary, *runtime.rglob("*.so"), *(content / "MacOS").iterdir()]
+    libs = [verify_core(resources), binary, *runtime.rglob("*.so"), *(content / "MacOS").iterdir()]
     for file in libs:
         execute(["/usr/bin/lipo", file, "-verify_arch", "arm64", "x86_64"])
         execute(["/usr/bin/codesign", "--verify", "--strict", "--all-architectures", file])
@@ -139,6 +152,7 @@ def verify_recovery_copy():
         job = plistlib.loads(invoked[0].read_bytes())
         host, interpreter, script, *params = job["ProgramArguments"]
         resources = Path(script).parent
+        verify_core(resources)
         assert Path(interpreter) == resources / "Runtime/bin/python3.13"
         assert Path(host).is_file() and params == ["--data-dir", str(store.directory), "--session-id", identifier]
         assert store.directory in resources.parents and main not in resources.parents

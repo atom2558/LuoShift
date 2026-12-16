@@ -2,8 +2,8 @@
 1 RT_MANIFEST "Luoshu\\app.manifest"
 101 ICON "Luoshu\\Assets\\AppIcon.ico"
 1 VERSIONINFO
-FILEVERSION 0,4,0,7
-PRODUCTVERSION 0,4,0,7
+FILEVERSION 0,5,0,0
+PRODUCTVERSION 0,5,0,0
 FILEOS VOS_NT_WINDOWS32
 FILETYPE VFT_APP
 BEGIN
@@ -12,9 +12,9 @@ BEGIN
     BLOCK "040904B0"
     BEGIN
       VALUE "FileDescription", "LuoShift"
-      VALUE "FileVersion", "0.4.0-rc.6"
+      VALUE "FileVersion", "0.5.0-dev"
       VALUE "ProductName", "LuoShift"
-      VALUE "ProductVersion", "0.4.0-rc.6"
+      VALUE "ProductVersion", "0.5.0-dev"
     END
   END
   BLOCK "VarFileInfo"

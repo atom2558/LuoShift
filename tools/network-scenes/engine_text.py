@@ -3,6 +3,7 @@ import re
 
 # Stable Simplified Chinese source -> Traditional Chinese, English, Japanese.
 CATALOG = {
+    "无法使用网络规则库，请检查安装或重新构建。": ["無法使用網路規則庫，請檢查安裝或重新建置。", "The network rules library is unavailable. Check the installation or rebuild the app.", "ネットワークルールライブラリを使用できません。インストールを確認するか、アプリを再ビルドしてください。"],
     "网络授权服务执行失败。请刷新网络状态，核对设置后重试。": ["網路授權服務執行失敗。請重新整理網路狀態，確認設定後再試。", "The network helper failed. Refresh the network status and check your settings before retrying.", "ネットワークヘルパーの処理に失敗しました。状態を更新し、設定を確認してからやり直してください。"],
     "网络授权服务拒绝此操作。请检查网络配置与应用完整性。": ["網路授權服務拒絕這項操作。請確認網路設定及應用程式是否完整。", "The network helper rejected this operation. Check your network settings and the integrity of the app.", "ネットワークヘルパーが操作を拒否しました。ネットワーク設定とアプリの整合性を確認してください。"],
     "无法确认系统修改结果。已停止重复执行，请在恢复工具中核验。": ["無法確認系統變更的結果。已停止重試，請使用復原工具確認。", "The system change could not be confirmed. No retry was made. Check the result in Recovery.", "システムの変更結果を確認できませんでした。再実行はしていません。復旧ツールで確認してください。"],

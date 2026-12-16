@@ -44,6 +44,16 @@ class SessionRecoveryTests(unittest.TestCase):
             self.assertIn("没有待恢复", recovery.restore(engine, self.store)["message"])
             admin.assert_not_called()
 
+    def test_dirty_session_restore_does_not_require_probe_library(self):
+        self.session()
+        with patch.object(engine, "_rule_core", side_effect=AssertionError("not needed")) as rules, \
+                patch("network_dns.sync"), patch.object(engine, "inspect", return_value=self.state), \
+                patch.object(engine, "switch_vpn"), patch.object(engine, "system_commands", return_value=[]), \
+                patch.object(engine, "admin"), patch.object(engine, "verify", return_value=self.state):
+            recovery.restore(engine, self.store)
+            rules.assert_not_called()
+            self.assertEqual(self.store.read(recovery.SESSION_FILE)["status"], "restored")
+
     def test_dns_is_revoked_before_proxy_or_vpn_restore(self):
         self.session()
         events = []

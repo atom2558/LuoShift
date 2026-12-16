@@ -77,7 +77,7 @@ def ensure_baseline(engine, store, session, provenance="legacy-session"):
     if any(entry.get("routingUnavailable") or entry.get("clashUnavailable") for entry in snapshot.get("clients", [])):
         incomplete.append("部分代理核心最初不可访问，仅恢复已捕获设置。")
     created = time.time()
-    record = {"schema": 1, "appVersion": "0.4.0", "createdAt": created,
+    record = {"schema": 1, "appVersion": "0.5.0", "createdAt": created,
               "capturedAt": session.get("time") or (created if provenance == "first-managed-change" else None),
               "sourceCapturedAt": session.get("time"),
               "sourceSessionID": session.get("id"), "provenance": provenance,

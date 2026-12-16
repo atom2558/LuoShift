@@ -6,6 +6,7 @@ import copy
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 import fcntl
+from functools import lru_cache
 import hashlib
 import ipaddress
 import http.client
@@ -310,6 +311,42 @@ def valid_host(host, ipv6=False):
                for label in ascii_host.split("."))
 
 
+CORE_ERROR = "无法使用网络规则库，请检查安装或重新构建。"
+
+
+def _core_path():
+    directory = Path(__file__).resolve().parent
+    if directory.name == "Resources" and directory.parent.name == "Contents":
+        root = directory.parent / "Frameworks"
+    elif directory.name == "network-scenes" and directory.parent.name == "tools":
+        root = directory.parent.parent / "core/target/release"
+    else:
+        raise SceneError(CORE_ERROR)
+    path = root / "libluoshift_core.dylib"
+    if not path.is_file() or path.resolve() != path:
+        raise SceneError(CORE_ERROR)
+    return path
+
+
+@lru_cache(maxsize=1)
+def _rule_core():
+    # Only checks require the library. Do not depend on it at recovery startup.
+    try:
+        import ctypes
+        core = ctypes.CDLL(str(_core_path()))
+        core.luoshift_abi_version.argtypes = []
+        core.luoshift_abi_version.restype = ctypes.c_int32
+        if core.luoshift_abi_version() != 1:
+            raise SceneError(CORE_ERROR)
+        core.luoshift_validate_target.argtypes = [ctypes.c_int32] * 4
+        core.luoshift_validate_target.restype = ctypes.c_int32
+        core.luoshift_probe_dependency.argtypes = [ctypes.c_int32] * 3
+        core.luoshift_probe_dependency.restype = ctypes.c_int32
+        return core
+    except (ImportError, OSError, AttributeError) as error:
+        raise SceneError(CORE_ERROR) from error
+
+
 def parse_check_url(url):
     # Reject controls before urlsplit, which silently strips tabs and newlines.
     if not valid_label(url) or any(char.isspace() for char in url) or "\\" in url:
@@ -319,13 +356,20 @@ def parse_check_url(url):
         port = parsed.port
     except ValueError:
         raise ValueError("请检查主机名和端口。")
-    if parsed.scheme not in ("http", "https", "ssh") or not valid_host(parsed.hostname, ipv6=True):
+    scheme = {"http": 1, "https": 2, "ssh": 3}.get(parsed.scheme, 0)
+    # Only send normalized flags. The core never receives a URL or credentials.
+    user = 0 if parsed.username is None else (2 if not parsed.username or "@" in parsed.username else 1)
+    if port is None:
+        port = 0 if parsed.netloc.endswith(":") else -1
+    code = _rule_core().luoshift_validate_target(scheme, port, user, int(parsed.password is not None))
+    if code == 1 or not valid_host(parsed.hostname, ipv6=True):
         raise ValueError("请填写完整的 HTTP、HTTPS 或 SSH 地址。")
-    if parsed.password is not None or (parsed.username is not None and
-            (parsed.scheme != "ssh" or not parsed.username or "@" in parsed.username)):
+    if code == 3:
         raise ValueError("请移除账号和密码，SSH 仅允许用户名。")
-    if port == 0 or parsed.netloc.endswith(":"):
+    if code == 2:
         raise ValueError("端口范围为 1 至 65535。")
+    if code != 0:
+        raise SceneError(CORE_ERROR)
     return parsed
 
 
@@ -1218,26 +1262,32 @@ def probe_one(item):
 
 def probe_dependency(check, profile, name=""):
     dependency = check["dependency"]
-    if dependency != "auto":
-        return dependency
     host = parse_check_url(check["url"]).hostname.lower().rstrip(".")
     wired = [profile.get("host", ""), *(profile.get("dedicatedExtraHosts") or [])]
     company = [profile.get("companyHost", ""), *(profile.get("companyExtraHosts") or [])]
+    route = None
     if host in {value.lower().rstrip(".") for value in wired}:
-        return "wired"
-    if host in {value.lower().rstrip(".") for value in company}:
-        return "company_vpn"
-    # Older profiles identified the secondary VPN by a preset check label.
-    if "protectDNS" not in profile and name.startswith("安恒"):
-        return "anheng_vpn"
-    if host == "localhost":
-        return "always"
+        route = "wired"
+    elif host in {value.lower().rstrip(".") for value in company}:
+        route = "company_vpn"
+    elif "protectDNS" not in profile and name.startswith("安恒"):
+        # Older profiles identified the secondary VPN by a preset check label.
+        route = "anheng_vpn"
     try:
-        if ipaddress.ip_address(host).is_loopback:
-            return "always"
+        loopback = ipaddress.ip_address(host).is_loopback
     except ValueError:
-        pass
-    return "internet"
+        loopback = host == "localhost"
+    choice = _rule_core().luoshift_probe_dependency(
+        int(dependency != "auto"), int(route is not None), int(loopback))
+    if choice == 1 and dependency != "auto":
+        return dependency
+    if choice == 2 and route is not None:
+        return route
+    if choice == 3:
+        return "always"
+    if choice == 4:
+        return "internet"
+    raise SceneError(CORE_ERROR)
 
 
 def probe_state():

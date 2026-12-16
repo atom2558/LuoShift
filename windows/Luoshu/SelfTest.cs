@@ -507,6 +507,31 @@ public static class SelfTest
             var checks = Probes.Run(value.config, scene, value.network).GetAwaiter().GetResult();
             Assert(checks.Count == 4 && checks.All(check => check.Status == "已跳过") && value.network.Resolves == 0);
         });
+        Test("shared core validates probe schemes, ports and credentials", () =>
+        {
+            foreach (string url in new[] { "http://service.example", "https://service.example:65535", "ssh://demo@service.example" })
+                Assert(new CheckTarget { Url = url }.GetUri().Host == "service.example");
+            foreach (string url in new[] { "ftp://service.example", "http://service.example:0", "https://service.example:",
+                "ssh://@service.example", "https://demo@service.example", "ssh://demo:example@service.example",
+                "http://service.example:65536", "http://service.example/with space" })
+                Throws(() => new CheckTarget { Url = url }.GetUri());
+        });
+        Test("automatic loopback bypasses internet unless explicitly bound", () =>
+        {
+            var scene = new Scene();
+            foreach (string url in new[] { "http://localhost", "https://LOCALHOST.:443/", "http://127.0.0.2", "ssh://[::1]" })
+            {
+                var target = new CheckTarget { Url = url };
+                Assert(Probes.Dependency(scene, target, target.GetUri()) == "always", url);
+            }
+            var local = new CheckTarget { Url = "http://localhost" };
+            scene.Routes.Add(new RouteTarget { Host = "localhost", Exit = "wired" });
+            Assert(Probes.Dependency(scene, local, local.GetUri()) == "wired");
+            local.Dependency = "company";
+            Assert(Probes.Dependency(scene, local, local.GetUri()) == "company");
+            var external = new CheckTarget { Url = "https://service.example" };
+            Assert(Probes.Dependency(scene, external, external.GetUri()) == "internet");
+        });
         Test("automatic dependency matches normalized domain and skips a disconnected VPN", () =>
         {
             var value = Fixture(); var scene = value.config.Scenes[0];
@@ -759,7 +784,7 @@ public static class SelfTest
             using var recovery = new RecoveryForm(value.store, value.network, value.guard);
             main.Show(); recovery.CreateControl();
             Application.DoEvents();
-            Assert(main.Text == "络枢" && recovery.Text == "络枢恢复工具" && MainForm.VersionText.StartsWith("0.4.0"));
+            Assert(main.Text == "络枢" && recovery.Text == "络枢恢复工具" && MainForm.VersionText.StartsWith("0.5.0"));
             IEnumerable<Control> Descendants(Control parent) =>
                 parent.Controls.Cast<Control>().SelectMany(control => new[] { control }.Concat(Descendants(control)));
             var list = Descendants(main).OfType<ListBox>().Single();
@@ -960,8 +985,8 @@ public static class SelfTest
             if (read == 0) return;
             await tcp.GetStream().WriteAsync("HTTP/1.1 200 OK\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"u8.ToArray());
         });
-        var scene = new Scene { Checks = [new() { Name = protocol, Url = protocol + "://" + host + ":" + port + "/", Dependency = "always" }] };
-        var result = Probes.Run(new Configuration(), scene, new FakeNetwork()).GetAwaiter().GetResult()[0];
+        var scene = new Scene { Checks = [new() { Name = protocol, Url = protocol + "://" + host + ":" + port + "/", Dependency = "auto" }] };
+        var result = Probes.Run(new Configuration(), scene, new FakeNetwork { Offline = true }).GetAwaiter().GetResult()[0];
         server.Wait(TimeSpan.FromSeconds(10));
         return result;
     }
@@ -975,7 +1000,7 @@ public static class SelfTest
     private sealed class FakeNetwork : INetwork
     {
         public int Reads, Writes, Resolves;
-        public bool FailProxyOnce, FailRemove, CoreUnavailable, GlobalTunnel, RequireTunOffForConnect;
+        public bool Offline, FailProxyOnce, FailRemove, CoreUnavailable, GlobalTunnel, RequireTunOffForConnect;
         public ProxyState ProxyValue = new(9, "proxy-original", "<local>", "https://pac-original/");
         public List<InterfaceMetric> MetricValues = [new("wifi", 11, true, 25), new("eth", 10, true, 25)];
         public List<RouteInfo> RouteValues = [];
@@ -989,6 +1014,7 @@ public static class SelfTest
         public List<AdapterInfo> Adapters()
         {
             Reads++;
+            if (Offline) return [];
             var values = new List<AdapterInfo> { new("eth", "Ethernet", 10, true, false, ["192.0.2.11"], true),
                 new("wifi", "Wi-Fi", 11, true, true, ["192.0.2.20"], true) };
             values.InsertRange(0, ExtraAdapters);

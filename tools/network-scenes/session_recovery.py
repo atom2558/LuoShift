@@ -128,6 +128,10 @@ def install_guard(engine, store, session):
     source = Path(__file__).resolve().parent
     for name in ("network_scenes.py", "engine_text.py", "app_routing.py", "ghostty_adapter.py", "network_dns.py", "session_recovery.py", "recovery_actions.py", "recovery_watchdog.py"):
         shutil.copy2(source / name, resources / name)
+    # Preserve the ABI paired with this copy of the engine across app upgrades.
+    frameworks = bundle / "Contents/Frameworks"
+    frameworks.mkdir(mode=0o700)
+    shutil.copy2(engine._core_path(), frameworks)
     # A removed main bundle must not take the recovery interpreter with it.
     interpreter = resources / "Runtime/bin/python3.13"
     shutil.copytree(source / "Runtime", resources / "Runtime")

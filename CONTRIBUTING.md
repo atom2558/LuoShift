@@ -24,11 +24,18 @@ Leave out account identifiers, company names, routes to real services, IP addres
 4. Keep credentials, package signing and privileged tests out of contributions and CI. Never run a live switch on a machine you can only reach over the connection being changed.
 5. By submitting changes you agree to license your contributions under the [MIT License](LICENSE). Only submit work you have the right to license. No additional contributor agreement is required. Preserve required third-party notices. See [branding](BRAND.md) before distributing a fork.
 
+### Shared decisions
+
+Run `cargo test --locked --manifest-path core/Cargo.toml` with Rust 1.84+.
+Update [the shared fixtures](core/fixtures/probes.json) when behavior changes. Both clients consume these synthetic cases. See [the ABI and ownership boundaries](core/README.md).
+
 ### macOS
 
 Run from the repository root on a Mac with Xcode. The runtime preparation step downloads the dependencies. Keep test bytecode outside signed application bundles.
 
 ```sh
+rustup target add aarch64-apple-darwin x86_64-apple-darwin
+cargo build --release --locked --manifest-path core/Cargo.toml --target-dir core/target
 cd tools/network-scenes
 unset LUOSHU_SIGN_IDENTITY LUOSHU_NOTARY_PROFILE
 zsh prepare-runtime.sh

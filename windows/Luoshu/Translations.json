@@ -1,4 +1,5 @@
 {
+  "共享核心缺失或版本不兼容，请重新安装络枢。": ["共用核心缺失或版本不相容，請重新安裝絡樞。", "The shared core is missing or incompatible. Reinstall LuoShift.", "共有コアが見つからないか、互換性がありません。LuoShift を再インストールしてください。"],
   "有线专网与 Wi-Fi 指向同一网卡，请在「客户端与网卡」重新选择。": ["有線專網與 Wi-Fi 指向同一網路介面卡，請在「用戶端與介面卡」重新選擇。", "Select different wired and Wi-Fi adapters in Clients and adapters.", "「クライアントとアダプター」で有線と Wi-Fi に別のアダプターを選択してください。"],
   "上次接管仍待恢复，请先使用恢复入口。场景设置可以继续编辑。": ["上次接管仍待復原，請先使用復原入口。場景設定可以繼續編輯。", "A previous session still needs recovery. Use the recovery menu first. You can continue editing profiles.", "前回のネットワーク設定を復元してください。プロファイルの編集は続けられます。"],
   "上次恢复尚未完成，请先重试恢复。": ["上次復原尚未完成，請先再次嘗試復原。", "Recovery is incomplete. Retry recovery first.", "復元が完了していません。先にもう一度復元してください。"],

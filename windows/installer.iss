@@ -25,7 +25,7 @@ SolidCompression=yes
 WizardStyle=modern
 CloseApplications=yes
 RestartApplications=no
-VersionInfoVersion=0.4.0.7
+VersionInfoVersion=0.5.0.0
 #ifdef SignedBuild
 SignTool=luoshu
 SignedUninstaller=yes

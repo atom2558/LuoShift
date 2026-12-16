@@ -1,0 +1,25 @@
+<Project>
+  <!-- A host library for LogicChecks, a Windows x64 DLL for the desktop app. -->
+  <PropertyGroup>
+    <_CoreDir>$(MSBuildThisFileDirectory)../core</_CoreDir>
+    <_CoreName>libluoshift_core.so</_CoreName>
+    <_CoreName Condition="$([MSBuild]::IsOSPlatform('OSX'))">libluoshift_core.dylib</_CoreName>
+    <_CoreName Condition="$([MSBuild]::IsOSPlatform('Windows')) or '$(UseWindowsForms)' == 'true'">luoshift_core.dll</_CoreName>
+    <_CoreTarget Condition="'$(UseWindowsForms)' == 'true'">x86_64-pc-windows-msvc</_CoreTarget>
+    <_CoreArgs Condition="'$(_CoreTarget)' != ''">--target $(_CoreTarget)</_CoreArgs>
+    <_CoreSource>$(_CoreDir)/target/$(_CoreTarget)/release/$(_CoreName)</_CoreSource>
+    <_CoreSource Condition="'$(LuoShiftCorePath)' != ''">$(LuoShiftCorePath)</_CoreSource>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="$(_CoreSource)" Link="$(_CoreName)" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
+  </ItemGroup>
+  <Target Name="BuildLuoShiftCore" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Error Condition="'$(UseWindowsForms)' == 'true' and '$(RuntimeIdentifier)' != '' and '$(RuntimeIdentifier)' != 'win-x64'"
+           Text="The Windows client supports win-x64 only." />
+    <Error Condition="'$(LuoShiftCorePath)' != '' and !$([System.IO.Path]::IsPathFullyQualified('$(LuoShiftCorePath)'))"
+           Text="LuoShiftCorePath must be an absolute path." />
+    <Exec Condition="'$(LuoShiftCorePath)' == ''" WorkingDirectory="$(_CoreDir)"
+          Command="cargo build --release --locked --target-dir target $(_CoreArgs)" />
+    <Error Condition="!Exists('$(_CoreSource)')" Text="Missing LuoShift core: $(_CoreSource)" />
+  </Target>
+</Project>

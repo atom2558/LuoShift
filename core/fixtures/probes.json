@@ -1,0 +1,19 @@
+[
+  {"url":"http://localhost:8080", "expected":"always"},
+  {"url":"https://LOCALHOST.:443/", "expected":"always"},
+  {"url":"ssh://demo@[::1]", "expected":"always"},
+  {"url":"http://127.0.0.2", "expected":"always"},
+  {"url":"http://localhost", "wired":"LOCALHOST.", "expected":"wired"},
+  {"url":"http://localhost", "wired":"localhost", "requested":"internet", "expected":"internet"},
+  {"url":"ssh://git@dev.example:22", "wired":"dev.example", "expected":"wired"},
+  {"url":"https://service.example:65535", "wired":"other.example", "expected":"internet"},
+  {"url":"http://service.example:1", "requested":"always", "expected":"always"},
+  {"url":"http://service.example:", "expected":"invalid"},
+  {"url":"ssh://demo:@service.example", "expected":"invalid"},
+  {"url":"ssh://@service.example", "expected":"invalid"},
+  {"url":"http://demo@service.example", "expected":"invalid"},
+  {"url":"https://service.example:65536", "expected":"invalid"},
+  {"url":"ssh://service.example:0", "expected":"invalid"},
+  {"url":"ftp://service.example", "expected":"invalid"},
+  {"url":"http://service.example/a b", "expected":"invalid"}
+]

@@ -4,14 +4,18 @@ LuoShift 是英语和日语显示名称。安装包使用 LuoShift 前缀，保�
 
 ## 本地回归
 
-从仓库根目录运行。逻辑测试使用 .NET 10、临时数据、模拟网卡和本机回环服务，不会切换真实网络。
+从仓库根目录运行。需要 .NET 10 SDK、Rust stable 及 Cargo。MSBuild 通过 `windows/Directory.Build.targets` 使用锁文件构建 `core/`。LogicChecks 按当前主机编译共享库，Windows 桌面目标为 `x86_64-pc-windows-msvc`，需要对应的 Rust 目标和 MSVC 链接器。逻辑测试使用 .NET 10、临时数据、模拟网卡和本机回环服务，不会切换真实网络。
 
 ```sh
 dotnet run --project windows/LogicChecks/Luoshu.LogicChecks.csproj
 dotnet build windows/Luoshu/Luoshu.csproj -c Release -r win-x64
 ```
 
-第二条只构建 Windows 托管客户端，不能代替带本机启动器和独立恢复工具的安装包。非 Windows 系统无法验证 WinForms、Windows 网络 API、计划任务或安装卸载。
+第二条需在 Windows x64 构建环境执行。在其他系统交叉编译时可附加 `-p:LuoShiftCorePath=/absolute/path/to/luoshift_core.dll`，使用同一提交预先构建的 Windows x64 DLL。此选项会跳过 Cargo，不能传入主机的动态库。仅编译无法验证传入 DLL 的运行兼容性。
+
+第二条只构建 Windows 托管客户端和共享库，不能代替带本机启动器和独立恢复工具的安装包。非 Windows 系统无法验证 WinForms、Windows 网络 API、计划任务或安装卸载。
+
+检测地址校验与探测依赖选择使用共享核心 ABI v1。测试覆盖凭据与异常端口、显式绑定优先、匹配路由优先、断网环境的自动回环检测。仅从应用程序目录加载动态库。缺失或版本不兼容时应提示重新安装，不使用备用校验逻辑。会话恢复和卸载路径不应依赖探测核心。
 
 ## 四语回归
 
@@ -40,7 +44,7 @@ Windows 桌面与跨平台逻辑检查共享嵌入式资源 Luoshu/Translations.
 
 ## 候选安装包
 
-在 Windows 11 x64 上准备 PowerShell 7、.NET 10 SDK、Visual Studio C++ 构建工具、Windows SDK 与 Inno Setup 6，使用管理员终端。
+在 Windows 11 x64 上准备 PowerShell 7、.NET 10 SDK、Rust stable（x86_64-pc-windows-msvc）、Visual Studio C++ 构建工具、Windows SDK 与 Inno Setup 6，使用管理员终端。
 
 ```powershell
 ./windows/build.ps1
@@ -62,4 +66,4 @@ Windows 桌面与跨平台逻辑检查共享嵌入式资源 Luoshu/Translations.
 ./windows/build.ps1 -LiveTests -SignedRelease -CertificateThumbprint $env:LUOSHU_SIGNING_THUMBPRINT -TimestampServer $env:LUOSHU_TIMESTAMP_SERVER
 ```
 
-该模式要求真实系统检查可执行，并核验启动器、托管程序、自有 DLL、安装包及安装后的恢复入口和卸载程序的签名、指纹和时间戳。构建或核验失败时不要分发目录中的文件。请复核 SHA256SUMS.txt、第三方许可、升级时旧配置保留、目标客户的 VPN 认证与断连恢复、睡眠唤醒和真实网络共存结果。签名和自动测试均不能代替这些实机检查。
+该模式要求真实系统检查可执行，并核验启动器、托管程序、自有 DLL（包括主程序及恢复目录的 `luoshift_core.dll`）、安装包及安装后的恢复入口和卸载程序的签名、指纹和时间戳。构建或核验失败时不要分发目录中的文件。请复核 SHA256SUMS.txt、第三方许可、升级时旧配置保留、目标客户的 VPN 认证与断连恢复、睡眠唤醒和真实网络共存结果。签名和自动测试均不能代替这些实机检查。

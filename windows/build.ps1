@@ -39,6 +39,9 @@ New-Item $publish -ItemType Directory -Force | Out-Null
 dotnet publish $project -c Release -r win-x64 --self-contained true -o $publish
 if ($LASTEXITCODE -ne 0) { throw 'Windows publish failed.' }
 & (Join-Path $PSScriptRoot 'Copy-RuntimeNotices.ps1') -PublishDirectory $publish -Destination (Join-Path $payload 'licenses')
+$sysroot = (& rustc --print sysroot).Trim()
+Copy-Item -LiteralPath (Join-Path $sysroot 'share/doc/rust/COPYRIGHT-library.html') -Destination (Join-Path $payload 'licenses/Rust-COPYRIGHT-library.html')
+Copy-Item -LiteralPath (Join-Path $root 'LICENSE') -Destination (Join-Path $payload 'licenses/LuoShift-MIT.txt')
 Move-Item (Join-Path $publish 'Luoshu.exe') (Join-Path $publish 'Luoshu.Managed.exe') -Force
 $vswhere = Join-Path ([Environment]::GetEnvironmentVariable('ProgramFiles(x86)')) 'Microsoft Visual Studio\Installer\vswhere.exe'
 $visualStudio = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
@@ -53,7 +56,7 @@ $compile = 'call "' + $vcvars + '" >nul && cd /d "' + $PSScriptRoot + '" && ' +
 & $env:ComSpec /D /S /C $compile
 if ($LASTEXITCODE -ne 0) { throw 'Native launcher compilation failed.' }
 if ($SignedRelease) {
-    foreach ($filename in @('Luoshu.exe', 'Luoshu.Managed.exe', 'Luoshu.dll')) {
+    foreach ($filename in @('Luoshu.exe', 'Luoshu.Managed.exe', 'Luoshu.dll', 'luoshift_core.dll')) {
         $file = Join-Path $publish $filename
         & $signTool @signArgs $file
         if ($LASTEXITCODE -ne 0) { throw "Signing failed for $filename" }
@@ -99,13 +102,13 @@ if (-not $SkipLiveTests) {
     $install = Start-Process $installer -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART',
         ('/DIR="' + $installDir + '"'), ('/LOG="' + $installLog + '"')) -PassThru -Wait
     if ($install.ExitCode -ne 0) { throw ('Installer smoke check failed: ' + $install.ExitCode) }
-    foreach ($relative in @('Main\Luoshu.exe', 'Recovery\LuoshuRecovery.exe', 'licenses\YamlDotNet.txt',
+    foreach ($relative in @('Main\Luoshu.exe', 'Recovery\LuoshuRecovery.exe', 'Main\luoshift_core.dll', 'Recovery\luoshift_core.dll', 'licenses\YamlDotNet.txt',
         'licenses\Microsoft.NETCore.App-LICENSE.txt', 'licenses\Microsoft.NETCore.App-THIRD-PARTY-NOTICES.txt',
         'licenses\Microsoft.WindowsDesktop.App-LICENSE.txt', 'unins000.exe')) {
         if (-not (Test-Path (Join-Path $installDir $relative) -PathType Leaf)) { throw "Installation missing $relative" }
     }
     if ($SignedRelease) {
-        foreach ($relative in @('Main\Luoshu.exe', 'Recovery\LuoshuRecovery.exe', 'unins000.exe')) {
+        foreach ($relative in @('Main\Luoshu.exe', 'Recovery\LuoshuRecovery.exe', 'Main\luoshift_core.dll', 'Recovery\luoshift_core.dll', 'unins000.exe')) {
             Assert-LuoshuSignature (Join-Path $installDir $relative)
         }
     }

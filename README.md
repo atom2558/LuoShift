@@ -30,9 +30,10 @@ LuoShift works with VPN clients you already use. Bring your own access, profiles
 
 ## Develop locally
 
-The Mac client uses Swift and a bundled Python runtime. On a Mac with Xcode, build a local test copy without developer credentials.
+The 0.5.0 development branch keeps the native clients and introduces a [shared Rust core](core/README.md) for target validation and probe dependencies. The public RC 6 downloads predate this change. The Mac client uses Swift and a bundled Python runtime. Install Rust 1.84+ with rustup before building. On a Mac with Xcode, build a local test copy without developer credentials.
 
 ```sh
+rustup target add aarch64-apple-darwin x86_64-apple-darwin
 cd tools/network-scenes
 unset LUOSHU_SIGN_IDENTITY LUOSHU_NOTARY_PROFILE
 zsh prepare-runtime.sh

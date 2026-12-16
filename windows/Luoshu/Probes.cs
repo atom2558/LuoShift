@@ -9,6 +9,17 @@ namespace Luoshu;
 
 public static class Probes
 {
+    internal static string Dependency(Scene scene, CheckTarget target, Uri uri)
+    {
+        var host = uri.IdnHost.TrimEnd('.');
+        var route = scene.Routes.Find(route => route.Enabled &&
+            RouteTarget.TryHostKey(route.Host, out var key) &&
+            key.Equals(host, StringComparison.OrdinalIgnoreCase));
+        bool loopback = host.Equals("localhost", StringComparison.OrdinalIgnoreCase) ||
+            (IPAddress.TryParse(host, out var address) && IPAddress.IsLoopback(address));
+        return SharedCore.SelectDependency(target.Dependency, route?.Exit, loopback);
+    }
+
     public static async Task<List<ProbeResult>> Run(Configuration configuration, Scene scene, INetwork network)
     {
         using var semaphore = new SemaphoreSlim(4);
@@ -16,13 +27,13 @@ public static class Probes
         {
             if (!target.Enabled) return new ProbeResult(target.Name, "已跳过", Translate("此目标已停用检测。"));
             Uri uri;
-            try { uri = target.GetUri(); }
+            string dependency;
+            try
+            {
+                uri = target.GetUri();
+                dependency = Dependency(scene, target, uri);
+            }
             catch (Exception error) { return new ProbeResult(target.Name, "失败", error.Message); }
-            string dependency = target.Dependency;
-            if (dependency == "auto")
-                dependency = scene.Routes.Find(route => route.Enabled &&
-                    RouteTarget.TryHostKey(route.Host, out var host) &&
-                    host.Equals(uri.IdnHost.TrimEnd('.'), StringComparison.OrdinalIgnoreCase))?.Exit ?? "internet";
             if (dependency == "wired" && Coordinator.FindAdapter(network, configuration, "wired") == null)
                 return new ProbeResult(target.Name, "已跳过", Translate("有线专网接口当前未连接。"));
             if (dependency is not ("always" or "internet" or "wired"))

@@ -255,7 +255,7 @@ private final class RecoveryModel: ObservableObject {
     let formatter = DateFormatter()
     formatter.dateFormat = "yyyyMMdd-HHmmss-SSS"
     let url = directory.appendingPathComponent("恢复结果-" + formatter.string(from: Date()) + ".json")
-    var record: [String: Any] = ["version": "0.4.0", "time": ISO8601DateFormatter().string(from: Date()),
+    var record: [String: Any] = ["version": "0.5.0", "time": ISO8601DateFormatter().string(from: Date()),
                                   "action": action.rawValue, "restored": value["restored"] as? Bool ?? false,
                                   "message": value["message"] as? String ?? "",
                                   "checks": value["checks"] as? [[String: Any]] ?? []]

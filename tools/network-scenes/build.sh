@@ -57,6 +57,19 @@ for binary in "$runtime/bin/python3.13" "$runtime"/lib/python3.13/lib-dynload/*.
     if [[ "$identity" != "-" ]]; then sign_binary "$binary"; fi
     codesign --verify --strict "$binary"
 done
+# Source tests use the host build. All app bundles carry the same signed universal library.
+core="$project_dir/core"
+library=libluoshift_core.dylib
+frameworks="$app_dir/Contents/Frameworks"
+mkdir -p "$frameworks"
+export MACOSX_DEPLOYMENT_TARGET=13.0
+for target in aarch64-apple-darwin x86_64-apple-darwin; do
+    cargo build --manifest-path "$core/Cargo.toml" --locked --release --target-dir "$core/target" --target "$target"
+done
+cargo build --manifest-path "$core/Cargo.toml" --locked --release --target-dir "$core/target"
+lipo -create "$core/target/"{aarch64,x86_64}"-apple-darwin/release/$library" -output "$frameworks/$library"
+lipo "$frameworks/$library" -verify_arch arm64 x86_64
+sign_binary "$frameworks/$library"
 src="$source_dir/Sources"
 mac="$app_dir/Contents/MacOS"
 shared=("$src/NetworkOperations.swift" "$src/NetworkDNSAccess.swift" "$src/NetworkAccess.swift" "$src/SessionAuthorization.swift"
@@ -93,8 +106,8 @@ cat > "$app_dir/Contents/Info.plist" <<'PLIST'
   <key>CFBundleExecutable</key><string>NetworkScenes</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleIconFile</key><string>AppIcon.icns</string>
-  <key>CFBundleShortVersionString</key><string>0.4.0</string>
-  <key>CFBundleVersion</key><string>4006</string>
+  <key>CFBundleShortVersionString</key><string>0.5.0</string>
+  <key>CFBundleVersion</key><string>5000</string>
   <key>CFBundleDevelopmentRegion</key><string>zh-Hans</string>
   <key>CFBundleLocalizations</key><array><string>zh-Hans</string><string>zh-Hant</string><string>en</string><string>ja</string></array>
   <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
@@ -108,6 +121,7 @@ mkdir -p "$recovery_dir/Contents/MacOS" "$recovery_dir/Contents/Resources"
 cp "$src/RecoveryTool.swift" "$build_root/main.swift"
 compile_universal LuoshuRecovery "$recovery_dir/Contents/MacOS" "${shared[@]}" -framework AppKit -framework SwiftUI \
     "$build_root/main.swift" "$src/EngineRunner.swift" "$src/Localization.swift"
+cp -R "$frameworks" "$recovery_dir/Contents/Frameworks"
 cp -R "$runtime" "$recovery_dir/Contents/Resources/Runtime"
 cp "$app_dir/Contents/MacOS/NetworkScenes" "$recovery_dir/Contents/MacOS/NetworkScenes"
 cp "$app_dir/Contents/MacOS/NetworkProxyRelay" "$recovery_dir/Contents/MacOS/NetworkProxyRelay"
@@ -129,8 +143,8 @@ cat > "$recovery_dir/Contents/Info.plist" <<'PLIST'
   <key>CFBundleExecutable</key><string>LuoshuRecovery</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleIconFile</key><string>AppIcon.icns</string>
-  <key>CFBundleShortVersionString</key><string>0.4.0</string>
-  <key>CFBundleVersion</key><string>4006</string>
+  <key>CFBundleShortVersionString</key><string>0.5.0</string>
+  <key>CFBundleVersion</key><string>5000</string>
   <key>CFBundleDevelopmentRegion</key><string>zh-Hans</string>
   <key>CFBundleLocalizations</key><array><string>zh-Hans</string><string>zh-Hant</string><string>en</string><string>ja</string></array>
   <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>

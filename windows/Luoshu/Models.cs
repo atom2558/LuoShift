@@ -192,8 +192,8 @@ public sealed class CheckTarget
     public string Dependency { get; set; } = "auto";
     public Uri GetUri()
     {
-        if (!Uri.TryCreate(Url, UriKind.Absolute, out var uri) || uri.Scheme is not ("http" or "https" or "ssh") ||
-            uri.Host.Length == 0 || uri.Port == 0 || (uri.Scheme != "ssh" && uri.UserInfo.Length > 0) || uri.UserInfo.Contains(':'))
+        if (string.IsNullOrEmpty(Url) || Url.Any(c => char.IsControl(c) || char.IsWhiteSpace(c) || c == '\\') ||
+            !Uri.TryCreate(Url, UriKind.Absolute, out var uri) || uri.Host.Length == 0 || !SharedCore.ValidTarget(uri))
             throw new InvalidOperationException(Translate("请填写完整的 HTTP、HTTPS 或 SSH 地址，端口范围 1 至 65535。"));
         return uri;
     }
