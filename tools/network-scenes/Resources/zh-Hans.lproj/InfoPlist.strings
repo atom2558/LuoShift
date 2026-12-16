@@ -1,0 +1,3 @@
+"CFBundleName" = "络枢";
+"CFBundleDisplayName" = "络枢";
+"NSAppleEventsUsageDescription" = "切换网络场景时请求系统管理员授权。";

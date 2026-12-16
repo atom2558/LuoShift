@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1254 1254">
+<title>络枢 · 流环</title>
+<defs>
+  <linearGradient id="night" x1="18%" y1="2%" x2="85%" y2="100%">
+    <stop stop-color="#1a0366"/><stop offset=".45" stop-color="#030d62"/><stop offset="1" stop-color="#012e97"/>
+  </linearGradient>
+  <radialGradient id="depth" cx="49%" cy="53%" r="57%">
+    <stop stop-color="#010538" stop-opacity=".5"/><stop offset="1" stop-color="#000626" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="mint" gradientUnits="userSpaceOnUse" x1="526" y1="230" x2="526" y2="779">
+    <stop stop-color="#83ffbf"/><stop offset=".32" stop-color="#45f6c6"/>
+    <stop offset=".57" stop-color="#9efcf9"/><stop offset=".8" stop-color="#55e5ff"/><stop offset="1" stop-color="#0674fd"/>
+  </linearGradient>
+  <radialGradient id="turn" gradientUnits="userSpaceOnUse" cx="594" cy="557" r="168">
+    <stop stop-color="#fff"/><stop offset=".48" stop-color="#dbfff9" stop-opacity=".55"/><stop offset="1" stop-color="#cbfffd" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="aqua" gradientUnits="userSpaceOnUse" x1="558" y1="501" x2="846" y2="684">
+    <stop offset=".14" stop-color="#08c99d"/><stop offset=".32" stop-color="#68f8d9"/><stop offset=".61" stop-color="#a1fbf6"/><stop offset="1" stop-color="#18dfef"/>
+  </linearGradient>
+  <linearGradient id="cyan" gradientUnits="userSpaceOnUse" x1="723" y1="580" x2="918" y2="962">
+    <stop stop-color="#00bece"/><stop offset=".24" stop-color="#52f6fb"/><stop offset=".63" stop-color="#11e6f8"/><stop offset="1" stop-color="#00cfff"/>
+  </linearGradient>
+  <linearGradient id="ice" gradientUnits="userSpaceOnUse" x1="715" y1="711" x2="554" y2="866">
+    <stop stop-color="#009cd2"/><stop offset=".35" stop-color="#1fe4f6"/><stop offset=".72" stop-color="#5ddfff"/><stop offset="1" stop-color="#0f9fee"/>
+  </linearGradient>
+  <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="259" y1="923" x2="492" y2="646">
+    <stop stop-color="#0071fc"/><stop offset=".42" stop-color="#1599ff"/><stop offset=".72" stop-color="#42c6ff"/><stop offset="1" stop-color="#9cffff"/>
+  </linearGradient>
+  <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".94"/><stop offset=".27" stop-color="#baffef" stop-opacity=".08"/><stop offset=".75" stop-color="#6aebff" stop-opacity="0"/><stop offset="1" stop-color="#a3fcff" stop-opacity=".55"/></linearGradient>
+  <path id="tile" d="M391 115H863C967 115 1022 132 1072 182S1139 287 1139 391V863C1139 967 1122 1022 1072 1072S967 1139 863 1139H391C287 1139 232 1122 182 1072S115 967 115 863V391C115 287 132 232 182 182S287 115 391 115Z"/>
+  <path id="north" d="M441 732C415 661 430 590 498 518C567 445 563 388 557 313C551 204 696 209 695 302C696 380 693 433 650 486C624 518 519 546 511 670C511 724 545 763 585 774C537 763 487 733 441 732Z"/>
+</defs>
+<use href="#tile" fill="url(#night)"/><use href="#tile" fill="url(#depth)"/>
+<g stroke-linejoin="round" stroke-width="2.2">
+  <path fill="url(#aqua)" stroke="url(#edge)" d="M506 674C510 603 566 558 628 562C700 566 785 636 815 710C799 676 820 641 779 573C753 527 705 492 648 485C593 518 506 549 506 674Z"/>
+  <path fill="url(#ice)" stroke="url(#edge)" d="M458 837C508 832 539 872 613 867C671 863 712 837 746 792C730 749 727 699 723 668C724 730 671 771 642 777C597 800 535 819 458 837Z"/>
+  <use href="#north" fill="url(#mint)" stroke="url(#edge)"/>
+  <use href="#north" fill="url(#turn)"/>
+  <path fill="url(#cyan)" stroke="url(#edge)" d="M624 562C677 564 722 607 723 668C725 729 729 770 752 811C790 878 860 926 925 945C1025 971 1061 838 969 814C890 795 844 765 815 709C784 640 722 559 624 562Z"/>
+  <path fill="url(#blue)" stroke="url(#edge)" d="M671 764C586 814 519 725 412 732C349 736 274 790 247 830C180 928 304 996 349 905C377 863 420 840 468 838C557 835 604 826 671 764Z"/>
+</g>
+</svg>

@@ -1,0 +1,3 @@
+"CFBundleName" = "LuoShift";
+"CFBundleDisplayName" = "LuoShift";
+"NSAppleEventsUsageDescription" = "LuoShift requests administrator approval to switch network profiles.";

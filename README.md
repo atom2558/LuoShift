@@ -1,0 +1,48 @@
+<p align="center"><img src="tools/network-scenes/assets/network-scenes-icon.png" width="116" alt="LuoShift"></p>
+
+# LuoShift · 络枢
+
+**Keep Wi-Fi online while reaching a private network over Ethernet.** Save network settings as profiles, review exactly what will change, and check whether the services you need respond.
+
+[简体中文](docs/zh-Hans.md) · [繁體中文](docs/zh-Hant.md) · [English](docs/en.md) · [日本語](docs/ja.md)
+
+[Free Mac download](https://github.com/zcofl/LuoShift/releases/tag/v0.4.0-rc.6) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+## A profile for the office
+
+Suppose a wired connection reaches a private application, while Wi-Fi provides internet access. In LuoShift, prioritize Wi-Fi, specify the approved IPv4 destination and wired gateway, and keep your existing VPN unchanged. Review the proposed routes, proxy settings and permissions. After switching, test the service and check its actual connection in your business app. At the end of the day, undo the changes you made.
+
+Use only networks and services you are authorized to manage. Routes affect all ports on a host. Switching networks can interrupt remote sessions. Have local access and a recovery plan before testing.
+
+## Release candidate · 0.4.0 RC 6
+
+| Platform | Availability | Start here |
+| --- | --- | --- |
+| macOS 13+ · Apple silicon and Intel | Universal Developer ID signed and notarized ZIP with a separate recovery app. Both architectures are included. Test on your hardware before relying on it. | [First run](docs/en.md) · [Full guide in Chinese](tools/network-scenes/README.md) · [Build](tools/network-scenes/BUILD.md) |
+| Windows 11 x64 | Source preview. No verified RC 6 installer is offered here. Feature and recovery behavior differ from macOS. | [Guide in Chinese](windows/README.md) · [Build](windows/BUILD.md) |
+
+LuoShift works with VPN clients you already use. Bring your own access, profiles and credentials. Third-party clients handle sign-in and verification. Some tunnels can only be observed. LuoShift does not supply VPN servers or import VPN keys.
+
+- **Profiles** combine network preferences, single-host IPv4 routes, proxy settings and supported VPN actions.
+- **Checks** probe HTTP, HTTPS or SSH destinations you choose. A response alone cannot verify login or every app’s network path.
+- **Recovery** helps undo managed changes. On Mac, normal quit preserves current VPN connections. Explicit full recovery may require authentication.
+- **Mac integrations** include selected app routing through compatible third-party proxy controllers. Behavior depends on the client, its permissions and the network policy.
+
+## Develop locally
+
+The Mac client uses Swift and a bundled Python runtime. On a Mac with Xcode, build a local test copy without developer credentials.
+
+```sh
+cd tools/network-scenes
+unset LUOSHU_SIGN_IDENTITY LUOSHU_NOTARY_PROFILE
+zsh prepare-runtime.sh
+zsh build.sh
+```
+
+The runtime script downloads pinned dependencies. The app is built under `output/network-scenes/`. Local builds do not provide the official release signature. Run the [isolated tests](CONTRIBUTING.md) before trying any network changes.
+
+Windows uses WinForms and .NET 10. See the [Windows build instructions](windows/BUILD.md) for the native launcher and recovery components. Some internal names retain the original spelling for compatibility.
+
+## Licensing
+
+Project source code is available under the [MIT License](LICENSE). See [brand and artwork terms](BRAND.md) for the project names and icons. Third-party components retain their own terms. See [Mac runtime notices](tools/network-scenes/ThirdParty.md) and [YamlDotNet](windows/licenses/YamlDotNet.txt).

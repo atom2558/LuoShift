@@ -1,0 +1,24 @@
+#include <windows.h>
+1 RT_MANIFEST "Luoshu\\app.manifest"
+101 ICON "Luoshu\\Assets\\AppIcon.ico"
+1 VERSIONINFO
+FILEVERSION 0,4,0,7
+PRODUCTVERSION 0,4,0,7
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "FileDescription", "LuoShift"
+      VALUE "FileVersion", "0.4.0-rc.6"
+      VALUE "ProductName", "LuoShift"
+      VALUE "ProductVersion", "0.4.0-rc.6"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

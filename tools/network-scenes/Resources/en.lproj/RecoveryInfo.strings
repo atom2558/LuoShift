@@ -1,0 +1,3 @@
+"CFBundleName" = "LuoShift Recovery";
+"CFBundleDisplayName" = "LuoShift Recovery";
+"NSAppleEventsUsageDescription" = "LuoShift requests administrator approval to restore network settings.";

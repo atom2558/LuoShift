@@ -1,0 +1,51 @@
+# Contributing to LuoShift
+
+Useful contributions include VPN compatibility observations, recovery regressions, localized interface improvements and reproducible fixes. Reports in English, 简体中文, 繁體中文 or 日本語 are welcome.
+
+## Report a compatibility issue
+
+Search [existing issues](https://github.com/zcofl/LuoShift/issues) first. For vulnerabilities use [private reporting](SECURITY.md). For other problems, copy these prompts into a new issue.
+
+- What did you want the profile to do?
+- OS version, CPU architecture, app version, official or local build
+- VPN or proxy client name and version, system-managed or observed tunnel
+- Connection types involved, such as Ethernet and Wi-Fi
+- Expected and observed behavior at preview, switch, service check and recovery
+- Was the VPN already connected? Did sign-in remain intact after quitting?
+- Minimal steps using fictional labels and reserved example addresses
+
+Leave out account identifiers, company names, routes to real services, IP addresses, secrets, configuration exports and raw logs. A compatibility report describes a tested environment, not universal support for a vendor or protocol.
+
+## Submit a change
+
+1. Start a focused branch. Explain the user problem and keep unrelated changes separate.
+2. Use synthetic data. Preserve existing settings, stable identifiers and recovery behavior. For UI changes check all four localizations including format placeholders.
+3. Test in isolation. List the commands run, platform, results and anything you could not verify. For network changes include cancellation, failed authorization, loss of connectivity and rollback cases.
+4. Keep credentials, package signing and privileged tests out of contributions and CI. Never run a live switch on a machine you can only reach over the connection being changed.
+5. By submitting changes you agree to license your contributions under the [MIT License](LICENSE). Only submit work you have the right to license. No additional contributor agreement is required. Preserve required third-party notices. See [branding](BRAND.md) before distributing a fork.
+
+### macOS
+
+Run from the repository root on a Mac with Xcode. The runtime preparation step downloads the dependencies. Keep test bytecode outside signed application bundles.
+
+```sh
+cd tools/network-scenes
+unset LUOSHU_SIGN_IDENTITY LUOSHU_NOTARY_PROFILE
+zsh prepare-runtime.sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 .build/Runtime/bin/python3.13 -B -m unittest discover -s . -p 'test_*.py'
+zsh build.sh
+zsh test-network-access.sh
+zsh test-ui.sh
+```
+
+See the [Mac build guide](tools/network-scenes/BUILD.md) for prerequisites and additional tests. Use a separate test account and an isolated network for live verification.
+
+### Windows
+
+With .NET 10, run the cross-platform logic checks from the repository root.
+
+```sh
+dotnet run --project windows/LogicChecks/Luoshu.LogicChecks.csproj
+```
+
+Native networking, recovery, installation and removal require a Windows test machine. See the [Windows build guide](windows/BUILD.md).

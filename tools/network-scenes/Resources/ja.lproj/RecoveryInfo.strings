@@ -1,0 +1,3 @@
+"CFBundleName" = "LuoShift 復元ツール";
+"CFBundleDisplayName" = "LuoShift 復元ツール";
+"NSAppleEventsUsageDescription" = "ネットワークの復元時に管理者の認証を要求します。";

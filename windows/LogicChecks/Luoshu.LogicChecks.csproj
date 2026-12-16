@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- The linked Windows adapters compile here, but the portable checks use a fake network. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Luoshu/*.cs" Exclude="../Luoshu/Program.cs;../Luoshu/MainForm*.cs;../Luoshu/PermissionTest.cs" />
+    <EmbeddedResource Include="../Luoshu/Translations.json" LogicalName="Luoshu.Translations.json" />
+    <PackageReference Include="YamlDotNet" Version="18.1.0" />
+  </ItemGroup>
+</Project>
