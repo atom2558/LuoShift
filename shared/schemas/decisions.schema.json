@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LuoShift decision cases v1",
+  "type": "array",
+  "minItems": 1,
+  "uniqueItems": true,
+  "oneOf": [
+    {"items": {"$ref": "#/$defs/probe"}},
+    {"items": {"$ref": "#/$defs/recovery"}}
+  ],
+  "$defs": {
+    "probe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "expected"],
+      "properties": {
+        "url": {"type": "string"},
+        "requested": {"type": "string", "default": "auto"},
+        "wired": {"type": "string"},
+        "expected": {"enum": ["always", "internet", "wired", "invalid"]}
+      }
+    },
+    "recovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["automatic", "original", "current", "change"],
+      "properties": {
+        "automatic": {"type":"boolean"},
+        "original": {"type":"boolean"},
+        "current": {"type":"boolean"},
+        "change": {"type":"boolean"}
+      }
+    }
+  }
+}

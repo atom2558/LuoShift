@@ -6,7 +6,7 @@
 
 ## 安裝 Mac 候選版
 
-1. 從[官方發布頁](https://github.com/zcofl/LuoShift/releases/tag/v0.5.0-rc.1)下載已簽署並通過 Apple 公證的通用 ZIP，適用於 macOS 13 以上的 Apple 晶片及 Intel 電腦。請先依文末說明核對 SHA-256。若校驗不符或無法驗證開發者，請停止安裝。
+1. 從[官方發布頁](https://github.com/zcofl/LuoShift/releases/tag/v0.5.0-rc.2)下載已簽署並通過 Apple 公證的通用 ZIP，適用於 macOS 13 以上的 Apple 晶片及 Intel 電腦。請先依文末說明核對 SHA-256。若校驗不符或無法驗證開發者，請停止安裝。
 2. 升級前先結束舊版，處理待恢復項目，並妥善備份 `~/Library/Application Support/NetworkScenes/`。請勿同時執行兩個版本。
 3. 解壓縮後，將「絡樞」與「絡樞恢復工具」一同放進「應用程式」。從主視窗左下方的地球圖示切換語言。
 
@@ -27,9 +27,9 @@
 
 ## Windows 11 x64
 
-0.5.0 RC 1 目前提供 Windows 原始碼預覽。請先在測試機建置並驗證完整安裝程式。選擇用戶端和網路介面，需要保留原有設定時選「不管理 Proxy」，再依序選「儲存所有設定」「預覽切換計畫」「一鍵切換」。要還原本次變更時選「復原本次接管」。Windows 與 Mac 的恢復和 VPN 行為有所差異。
+0.5.0 RC 2 目前提供 Windows 原始碼預覽。請先在測試機建置並驗證完整安裝程式。選擇用戶端和網路介面，需要保留原有設定時選「不管理 Proxy」，再依序選「儲存所有設定」「預覽切換計畫」「一鍵切換」。要還原本次變更時選「復原本次接管」。Windows 與 Mac 的恢復和 VPN 行為有所差異。
 
-[Mac 詳細說明](../tools/network-scenes/README.md) · [Windows 詳細說明](../windows/README.md) · [相容性回報](../CONTRIBUTING.md) · [私下回報漏洞](../SECURITY.md)
+[Mac 詳細說明](../apps/macos/README.md) · [Windows 詳細說明](../apps/windows/README.md) · [相容性回報](../CONTRIBUTING.md) · [私下回報漏洞](../SECURITY.md)
 
 請勿公開原始設定、日誌、恢復檔案、內部位址或權杖。
 
@@ -38,5 +38,5 @@
 請從同一發布頁下載 ZIP 與對應的 `.zip.sha256` 檔案，放在同一資料夾。於該資料夾執行下列指令，確認 ZIP 檔名後顯示 `OK` 再繼續。
 
 ```sh
-shasum -a 256 -c LuoShift-0.5.0-rc.1-macOS-universal-notarized.zip.sha256
+shasum -a 256 -c LuoShift-0.5.0-rc.2-macOS-universal-notarized.zip.sha256
 ```

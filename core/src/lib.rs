@@ -1,6 +1,20 @@
 //! Pure decisions shared by the native LuoShift clients. ABI v1 transfers
 //! fixed-width integers only. No OS calls, addresses, secrets or ownership cross it.
 #![deny(unsafe_code)]
+
+#[path = "../diagnostics/mod.rs"]
+mod diagnostics;
+#[path = "../profiles/mod.rs"]
+mod profiles;
+#[path = "../proxy/mod.rs"]
+mod proxy;
+#[path = "../recovery/mod.rs"]
+mod recovery;
+#[path = "../routing/mod.rs"]
+mod routing;
+#[path = "../vpn/mod.rs"]
+mod vpn;
+
 // Each unmangled name is unique to this library and part of the documented C ABI.
 #[allow(unsafe_code)]
 #[no_mangle]
@@ -19,19 +33,7 @@ pub extern "C" fn luoshift_validate_target(
     user: i32,
     password: i32,
 ) -> i32 {
-    if !(0..=2).contains(&user) || !(0..=1).contains(&password) {
-        return 4;
-    }
-    if !(1..=3).contains(&scheme) {
-        return 1;
-    }
-    if password != 0 || user == 2 || (user == 1 && scheme != 3) {
-        return 3;
-    }
-    if port != -1 && !(1..=65535).contains(&port) {
-        return 2;
-    }
-    0
+    diagnostics::validate_target(scheme, port, user, password)
 }
 
 /// Select the source of a probe requirement. Actual route identifiers stay local.
@@ -39,13 +41,7 @@ pub extern "C" fn luoshift_validate_target(
 #[allow(unsafe_code)]
 #[no_mangle]
 pub extern "C" fn luoshift_probe_dependency(explicit: i32, matched: i32, loopback: i32) -> i32 {
-    match (explicit, matched, loopback) {
-        (1, 0..=1, 0..=1) => 1,
-        (0, 1, 0..=1) => 2,
-        (0, 0, 1) => 3,
-        (0, 0, 0) => 4,
-        _ => 0,
-    }
+    routing::probe_dependency(explicit, matched, loopback)
 }
 
 /// A keep request never acquires ownership. Explicit requests stay managed
@@ -54,14 +50,28 @@ pub extern "C" fn luoshift_probe_dependency(explicit: i32, matched: i32, loopbac
 #[allow(unsafe_code)]
 #[no_mangle]
 pub extern "C" fn luoshift_switch_plan(request: i32, current: i32) -> i32 {
-    if !(0..=1).contains(&current) || !(0..=2).contains(&request) {
-        return -1;
-    }
-    if request == 0 {
-        return current;
-    }
-    let target = request - 1;
-    target | 2 | ((current ^ target) << 2)
+    profiles::switch_plan(request, current)
+}
+
+/// Managed VPN and TUN share the profile request format. Bind these by name
+/// only after table lookup succeeds. Earlier ABI v1 builds lack these exports.
+#[allow(unsafe_code)]
+#[no_mangle]
+pub extern "C" fn luoshift_vpn_plan(request: i32, current: i32) -> i32 {
+    vpn::plan(request, current)
+}
+
+#[allow(unsafe_code)]
+#[no_mangle]
+pub extern "C" fn luoshift_tun_plan(request: i32, current: i32) -> i32 {
+    proxy::tun_plan(request, current)
+}
+
+/// All flags are 0/1. A caller must establish session ownership first.
+#[allow(unsafe_code)]
+#[no_mangle]
+pub extern "C" fn luoshift_should_restore_vpn(automatic: i32, original: i32, current: i32) -> i32 {
+    recovery::should_restore_vpn(automatic, original, current)
 }
 
 #[cfg(test)]
@@ -80,6 +90,17 @@ mod tests {
         }
         assert_eq!(luoshift_switch_plan(3, 1), -1);
         assert_eq!(luoshift_switch_plan(0, -1), -1);
+    }
+
+    #[test]
+    fn vpn_and_tun_agree_with_existing_profile_actions() {
+        for request in [-1, 0, 1, 2, 3] {
+            for current in [-1, 0, 1, 2] {
+                let expected = luoshift_switch_plan(request, current);
+                assert_eq!(luoshift_vpn_plan(request, current), expected);
+                assert_eq!(luoshift_tun_plan(request, current), expected);
+            }
+        }
     }
 
     #[test]

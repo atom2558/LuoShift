@@ -2,7 +2,7 @@
 
 The names **LuoShift**, **络枢**, **絡樞** and the Flow Ring icon identify the official project. The [source code license](LICENSE) does not grant trademark rights. Project artwork is separately licensed as described here.
 
-Covered artwork includes the color and menu bar SVGs, PNGs and ICNS in `tools/network-scenes/assets/` and the Windows icon in `windows/Luoshu/Assets/`. The icon export script is source code.
+Covered artwork includes the color and menu bar SVGs, PNGs and ICNS in `apps/macos/assets/` and the Windows icon in `apps/windows/Assets/`. The icon export script is source code.
 
 You may redistribute unmodified official releases with their original names and icons intact. You may copy the original artwork with an unchanged copy of the project and use it in local noncommercial builds for evaluation, testing and contribution. You may refer to the project by name when discussing compatibility, reporting bugs or crediting upstream work.
 

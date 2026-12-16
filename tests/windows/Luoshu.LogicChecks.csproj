@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- The linked Windows adapters compile here, but the portable checks use a fake network. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../shared/fixtures/probes.json" LogicalName="LuoShift.ProbeCases" />
+    <EmbeddedResource Include="../../shared/fixtures/recovery.json" LogicalName="LuoShift.RecoveryCases" />
+    <Compile Remove="PermissionTest.cs" />
+    <Compile Include="../../platforms/windows/*.cs" />
+    <Compile Include="../../apps/windows/Localization.cs" />
+    <EmbeddedResource Include="../../shared/locales/windows/Translations.json" LogicalName="Luoshu.Translations.json" />
+    <PackageReference Include="YamlDotNet" Version="18.1.0" />
+  </ItemGroup>
+  <Import Project="../../packaging/windows/SharedCore.targets" />
+</Project>

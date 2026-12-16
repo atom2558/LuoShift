@@ -6,7 +6,7 @@ Use profiles to reach work services over private Ethernet while keeping Wi-Fi av
 
 ## Install the Mac release candidate
 
-1. Download the [signed and notarized universal ZIP](https://github.com/zcofl/LuoShift/releases/tag/v0.5.0-rc.1) for macOS 13 or later, on Apple silicon or Intel. Check the filename and SHA-256 below before extracting. Stop if they differ or macOS cannot verify the developer.
+1. Download the [signed and notarized universal ZIP](https://github.com/zcofl/LuoShift/releases/tag/v0.5.0-rc.2) for macOS 13 or later, on Apple silicon or Intel. Check the filename and SHA-256 below before extracting. Stop if they differ or macOS cannot verify the developer.
 2. When upgrading, quit the older copy and resolve pending recovery tasks. Back up `~/Library/Application Support/NetworkScenes/` privately. Run only one version at a time.
 3. Copy **LuoShift** and **LuoShift Recovery** to Applications. Finder may show the names 络枢 and 络枢恢复工具. Open LuoShift and choose a language with the globe in the lower left.
 
@@ -27,7 +27,7 @@ Open **Overview** and press ⌘R. Create a profile with **+**, leave VPN and pro
 
 ## Windows 11 x64
 
-0.5.0 RC 1 is a source preview on Windows. After building and verifying the complete installer on a test PC, open **Clients and adapters** and choose the interfaces. Select **Leave proxy unchanged** if appropriate. Choose **Save all → Preview → Switch**. Use **Undo this session** for the current session. Windows recovery and VPN behavior differ from Mac. See the [Windows guide](../windows/README.md).
+0.5.0 RC 2 is a source preview on Windows. After building and verifying the complete installer on a test PC, open **Clients and adapters** and choose the interfaces. Select **Leave proxy unchanged** if appropriate. Choose **Save all → Preview → Switch**. Use **Undo this session** for the current session. Windows recovery and VPN behavior differ from Mac. See the [Windows guide](../apps/windows/README.md).
 
 Keep profiles, logs, recovery files and private network addresses out of public reports. [Report a compatibility issue](../CONTRIBUTING.md) or [report a vulnerability privately](../SECURITY.md).
 
@@ -36,5 +36,5 @@ Keep profiles, logs, recovery files and private network addresses out of public 
 Download the ZIP and its matching `.zip.sha256` file from the same release. In their folder, run the command below. Continue only if the ZIP is marked `OK`.
 
 ```sh
-shasum -a 256 -c LuoShift-0.5.0-rc.1-macOS-universal-notarized.zip.sha256
+shasum -a 256 -c LuoShift-0.5.0-rc.2-macOS-universal-notarized.zip.sha256
 ```

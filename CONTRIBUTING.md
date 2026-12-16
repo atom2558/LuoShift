@@ -27,7 +27,7 @@ Leave out account identifiers, company names, routes to real services, IP addres
 ### Shared decisions
 
 Run `cargo test --locked --manifest-path core/Cargo.toml` with Rust 1.84+.
-Update [the shared fixtures](core/fixtures/probes.json) when behavior changes. Both clients consume these synthetic cases. See [the ABI and ownership boundaries](core/README.md).
+Update [the shared fixtures](shared/fixtures/probes.json) when behavior changes. Both clients consume these synthetic cases. See [the ABI and ownership boundaries](core/README.md).
 
 ### macOS
 
@@ -36,23 +36,22 @@ Run from the repository root on a Mac with Xcode. The runtime preparation step d
 ```sh
 rustup target add aarch64-apple-darwin x86_64-apple-darwin
 cargo build --release --locked --manifest-path core/Cargo.toml --target-dir core/target
-cd tools/network-scenes
 unset LUOSHU_SIGN_IDENTITY LUOSHU_NOTARY_PROFILE
-zsh prepare-runtime.sh
-PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 .build/Runtime/bin/python3.13 -B -m unittest discover -s . -p 'test_*.py'
-zsh build.sh
-zsh test-network-access.sh
-zsh test-ui.sh
+zsh packaging/macos/prepare-runtime.sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONPATH="$PWD/platforms/macos" packaging/macos/.build/Runtime/bin/python3.13 -B -m unittest discover -s tests/macos -p 'test_*.py'
+zsh packaging/macos/build.sh
+zsh tests/macos/test-network-access.sh
+zsh tests/macos/test-ui.sh
 ```
 
-See the [Mac build guide](tools/network-scenes/BUILD.md) for prerequisites and additional tests. Use a separate test account and an isolated network for live verification.
+See the [Mac build guide](packaging/macos/BUILD.md) for prerequisites and additional tests. Use a separate test account and an isolated network for live verification.
 
 ### Windows
 
 With .NET 10, run the cross-platform logic checks from the repository root.
 
 ```sh
-dotnet run --project windows/LogicChecks/Luoshu.LogicChecks.csproj
+dotnet run --project tests/windows/Luoshu.LogicChecks.csproj
 ```
 
-Native networking, recovery, installation and removal require a Windows test machine. See the [Windows build guide](windows/BUILD.md).
+Native networking, recovery, installation and removal require a Windows test machine. See the [Windows build guide](packaging/windows/BUILD.md).

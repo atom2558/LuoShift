@@ -1,0 +1,50 @@
+[
+  {
+    "automatic": false,
+    "original": false,
+    "current": false,
+    "change": false
+  },
+  {
+    "automatic": false,
+    "original": false,
+    "current": true,
+    "change": true
+  },
+  {
+    "automatic": false,
+    "original": true,
+    "current": false,
+    "change": true
+  },
+  {
+    "automatic": false,
+    "original": true,
+    "current": true,
+    "change": false
+  },
+  {
+    "automatic": true,
+    "original": false,
+    "current": false,
+    "change": false
+  },
+  {
+    "automatic": true,
+    "original": false,
+    "current": true,
+    "change": true
+  },
+  {
+    "automatic": true,
+    "original": true,
+    "current": false,
+    "change": false
+  },
+  {
+    "automatic": true,
+    "original": true,
+    "current": true,
+    "change": false
+  }
+]
