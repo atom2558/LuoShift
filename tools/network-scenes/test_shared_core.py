@@ -25,6 +25,14 @@ class SharedCoreTests(unittest.TestCase):
                     profile = {"host": case.get("wired", ""), "protectDNS": False}
                     self.assertEqual(scenes.probe_dependency(check, profile), case["expected"])
 
+    def test_switch_plan(self):
+        for current in (False, True):
+            self.assertEqual(scenes.switch_plan("keep", current), (current, False))
+            self.assertEqual(scenes.switch_plan("off", current), (False, True))
+            self.assertEqual(scenes.switch_plan("on", current), (True, True))
+        with self.assertRaises(scenes.SceneError):
+            scenes.switch_plan("invalid", True)
+
     def test_native_target_validation(self):
         for url in ("http://localhost", "https://service.example:65535", "ssh://git@[::1]:22"):
             with self.subTest(url=url):

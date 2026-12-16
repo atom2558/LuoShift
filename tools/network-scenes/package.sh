@@ -4,7 +4,7 @@ set -euo pipefail
 export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
 cd "${0:A:h}"
 out="${PWD:h:h}/output"
-name=LuoShift-0.5.0-dev-macOS-universal
+name=LuoShift-0.5.0-rc.1-macOS-universal
 mode="${1:---local}"
 case "$mode" in
     --local) label=local ;;
@@ -12,7 +12,7 @@ case "$mode" in
     --notarize) label=notarized; : "${LUOSHU_NOTARY_PROFILE:?Supply a keychain profile for notarytool}" ;;
     *) echo 'Expected --local, --signed or --notarize' >&2; exit 2 ;;
 esac
-mkdir -p "$out/verification/0.5.0-dev" "$out/releases"
+mkdir -p "$out/verification/0.5.0-rc.1" "$out/releases"
 if [[ -d /Applications/Xcode.app ]]; then export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer; fi
 work=$(mktemp -d "$PWD/.build/package.XXXXXX")
 trap 'rm -rf "$work"' EXIT
@@ -42,16 +42,16 @@ elif [[ "$mode" == --signed ]]; then
     echo "Developer ID 签名候选包，尚未完成 Apple 公证。" > "$folder/版本说明.txt"
 fi
 runtime="$folder/络枢.app/Contents/Resources/Runtime/bin/python3.13"
-"$runtime" -B -s -m unittest discover -s . -p 'test_*.py' 2>&1 | tee "$out/verification/0.5.0-dev/arm64-tests.log"
+"$runtime" -B -s -m unittest discover -s . -p 'test_*.py' 2>&1 | tee "$out/verification/0.5.0-rc.1/arm64-tests.log"
 if [[ "$mode" == --notarize ]]; then
     "$runtime" -IB Tests/BundleSmoke.py "$folder"
     ditto -c -k --sequesterRsrc --keepParent "$folder" "$work/submission.zip"
-    evidence="$out/verification/0.5.0-dev"
+    evidence="$out/verification/0.5.0-rc.1"
     (cd "$work"; shasum -a 256 submission.zip) > "$evidence/submission.sha256"
     xcrun notarytool submit "$work/submission.zip" --keychain-profile "$LUOSHU_NOTARY_PROFILE" --output-format json > "$evidence/submission.json"
     ticket=$(plutil -extract id raw "$evidence/submission.json")
     xcrun notarytool wait "$ticket" --keychain-profile "$LUOSHU_NOTARY_PROFILE" --output-format json > "$evidence/notary.json"
-    [[ "$(plutil -extract status raw "$out/verification/0.5.0-dev/notary.json")" == Accepted ]]
+    [[ "$(plutil -extract status raw "$out/verification/0.5.0-rc.1/notary.json")" == Accepted ]]
     for item in "${apps[@]}"; do
         xcrun stapler staple "$folder/$item"
         xcrun stapler validate "$folder/$item"
@@ -61,7 +61,7 @@ fi
 file="$name-$label.zip"
 ditto -c -k --sequesterRsrc --keepParent "$folder" "$work/$file"
 ditto -x -k "$work/$file" "$work/verify"
-"$runtime" -IB Tests/BundleSmoke.py "$work/verify/$name" | tee "$out/verification/0.5.0-dev/bundles-$label.log"
+"$runtime" -IB Tests/BundleSmoke.py "$work/verify/$name" | tee "$out/verification/0.5.0-rc.1/bundles-$label.log"
 mv "$work/$file" "$out/releases/$file"
 (cd "$out/releases"; shasum -a 256 "$file" > "$file.sha256"; shasum -a 256 -c "$file.sha256")
 echo "$out/releases/$file"

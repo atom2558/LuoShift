@@ -112,6 +112,8 @@ public sealed class Coordinator(Store store, INetwork network, IRecoveryGuard gu
         using var operation = store.Lock();
         var notes = new List<string>();
         configuration.Validate();
+        // Resolve the ABI before acquiring a session or changing network state.
+        _ = SharedCore.SwitchPlan(scene.Tun, false);
         VpnCompatibility.Preflight(network, configuration, scene);
         configuration = PrepareProxy(configuration, notes);
         var session = Begin(configuration);
@@ -120,12 +122,13 @@ public sealed class Coordinator(Store store, INetwork network, IRecoveryGuard gu
         bool proxyWriteAttempted = false, coreWriteAttempted = false;
         var changedVpns = new HashSet<string>();
         var changedMetrics = new HashSet<string>();
-        void SetVpn(VpnAction action, bool connected)
+        void SetVpn(VpnAction action)
         {
             var client = FindClient(configuration, action.Client);
             if (client.IsObserved) throw new InvalidOperationException(VpnCompatibility.ObserverHint);
             bool current = network.Connected(client);
-            if (current == connected) return;
+            var (connected, change) = SharedCore.SwitchPlan(action.Action, current);
+            if (!change) return;
             if (session.AppliedVpns is { } applied)
             {
                 if (!applied.Contains(new VpnState(client.Id, current)))
@@ -154,7 +157,7 @@ public sealed class Coordinator(Store store, INetwork network, IRecoveryGuard gu
                 {
                     if (session.AppliedCore != currentCore) session.Before.Core = currentCore;
                     desiredCore = new CoreState(scene.Mode == "保持" ? currentCore.Mode : scene.Mode,
-                        currentCore.Tun == null || scene.Tun == "保持" ? currentCore.Tun : scene.Tun == "开启");
+                        currentCore.Tun is bool tun ? SharedCore.SwitchPlan(scene.Tun, tun).Target : null);
                     if (currentCore.Tun == true && scene.Vpns.Any(action => action.Action == "连接" &&
                         !network.Connected(FindClient(configuration, action.Client))))
                     {
@@ -170,10 +173,10 @@ public sealed class Coordinator(Store store, INetwork network, IRecoveryGuard gu
             else if (configuration.Proxy.Kind != ProxyClient.Unmanaged && scene.Tun == "开启")
                 throw new InvalidOperationException(Translate("请在原代理客户端开启 TUN，或选择 Clash / Mihomo 控制接口。"));
             foreach (var action in scene.Vpns.Where(action => action.Action == "断开"))
-                SetVpn(action, false);
+                SetVpn(action);
             // Establish enterprise tunnels before enabling a new global proxy TUN.
             foreach (var action in scene.Vpns.Where(action => action.Action == "连接"))
-                SetVpn(action, true);
+                SetVpn(action);
             if (desiredCore != null && desiredCore != currentCore)
             {
                 session.AppliedCore = desiredCore;

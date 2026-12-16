@@ -1,10 +1,10 @@
-# 络枢 LuoShift 使用指南 · macOS 0.5.0-dev
+# 络枢 LuoShift 使用指南 · macOS 0.5.0 RC 1
 
 络枢把 Wi-Fi 优先级、有线专网、VPN、系统代理与业务地址保存在不同场景中。选择场景时可以先看变更，再决定是否切换。
 
 ## 安装和升级
 
-适用于 macOS 13 及以上版本，包含 Apple 芯片与 Intel 两套可执行代码和内置 Python 运行环境。请将解压后的「络枢」和「络枢恢复工具」一起放到「应用程序」。不要在压缩包内运行。
+适用于 macOS 13 及以上版本，包含 Apple 芯片与 Intel 两套可执行代码和内置 Python 运行环境及 Rust 规则库。无需另装 Python 或 Rust。请先按[校验说明](https://github.com/zcofl/LuoShift/blob/v0.5.0-rc.1/docs/zh-Hans.md)检查下载文件。请将解压后的「络枢」和「络枢恢复工具」一起放到「应用程序」。不要在压缩包内运行。
 
 升级前请先从旧版菜单选择退出，确认当前会话已恢复。若有待恢复操作，请先处理。建议在本机安全位置备份 `~/Library/Application Support/NetworkScenes/`。新版沿用这个目录，保留已有场景。旧场景可能包含原团队地址，首次切换前请逐项核对。不要同时运行两个版本。
 

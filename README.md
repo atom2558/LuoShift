@@ -6,7 +6,7 @@
 
 [简体中文](docs/zh-Hans.md) · [繁體中文](docs/zh-Hant.md) · [English](docs/en.md) · [日本語](docs/ja.md)
 
-[Free Mac download](https://github.com/zcofl/LuoShift/releases/tag/v0.4.0-rc.6) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Website](https://luoshift.coflhub.com/) · [Free Mac download](https://github.com/zcofl/LuoShift/releases/tag/v0.5.0-rc.1) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## A profile for the office
 
@@ -14,12 +14,12 @@ Suppose a wired connection reaches a private application, while Wi-Fi provides i
 
 Use only networks and services you are authorized to manage. Routes affect all ports on a host. Switching networks can interrupt remote sessions. Have local access and a recovery plan before testing.
 
-## Release candidate · 0.4.0 RC 6
+## Release candidate · 0.5.0 RC 1
 
 | Platform | Availability | Start here |
 | --- | --- | --- |
 | macOS 13+ · Apple silicon and Intel | Universal Developer ID signed and notarized ZIP with a separate recovery app. Both architectures are included. Test on your hardware before relying on it. | [First run](docs/en.md) · [Full guide in Chinese](tools/network-scenes/README.md) · [Build](tools/network-scenes/BUILD.md) |
-| Windows 11 x64 | Source preview. No verified RC 6 installer is offered here. Feature and recovery behavior differ from macOS. | [Guide in Chinese](windows/README.md) · [Build](windows/BUILD.md) |
+| Windows 11 x64 | Source preview only. Build and verify on a test PC. Feature and recovery behavior differ from macOS. | [Guide in Chinese](windows/README.md) · [Build](windows/BUILD.md) |
 
 LuoShift works with VPN clients you already use. Bring your own access, profiles and credentials. Third-party clients handle sign-in and verification. Some tunnels can only be observed. LuoShift does not supply VPN servers or import VPN keys.
 
@@ -30,7 +30,9 @@ LuoShift works with VPN clients you already use. Bring your own access, profiles
 
 ## Develop locally
 
-The 0.5.0 development branch keeps the native clients and introduces a [shared Rust core](core/README.md) for target validation and probe dependencies. The public RC 6 downloads predate this change. The Mac client uses Swift and a bundled Python runtime. Install Rust 1.84+ with rustup before building. On a Mac with Xcode, build a local test copy without developer credentials.
+Both native clients use a [shared Rust core](core/README.md) to validate check targets, choose connection requirements and calculate requested VPN and proxy TUN states. An automatic localhost check now runs even when the Mac or PC is offline, unless an explicit dependency or route takes precedence. Each platform handles its own network changes and recovery.
+
+The Mac client uses Swift and a bundled Python runtime. Install Rust 1.84+ with rustup before building. On a Mac with Xcode, build a local test copy without developer credentials.
 
 ```sh
 rustup target add aarch64-apple-darwin x86_64-apple-darwin

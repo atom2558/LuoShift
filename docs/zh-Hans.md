@@ -6,7 +6,7 @@
 
 ## 安装 Mac 候选版
 
-1. 从[官方发布页](https://github.com/zcofl/LuoShift/releases/tag/v0.4.0-rc.6)下载已签名、公证的通用 ZIP，适用于 macOS 13 及以上的 Apple 芯片和 Intel 电脑。先按文末说明核对 SHA-256。校验不符或系统无法验证开发者时，请停止安装。
+1. 从[官方发布页](https://github.com/zcofl/LuoShift/releases/tag/v0.5.0-rc.1)下载已签名、公证的通用 ZIP，适用于 macOS 13 及以上的 Apple 芯片和 Intel 电脑。先按文末说明核对 SHA-256。校验不符或系统无法验证开发者时，请停止安装。
 2. 升级前退出旧版，处理待恢复事项，并妥善备份 `~/Library/Application Support/NetworkScenes/`。同一时间只运行一个版本。
 3. 解压后将「络枢」和「络枢恢复工具」一起放入「应用程序」。主窗口左下角的地球图标可切换语言。
 
@@ -27,7 +27,7 @@
 
 ## Windows 11 x64
 
-RC 6 目前提供 Windows 源码预览。先在测试机上构建并验证完整安装包。在「客户端与网卡」中选择线路。需要保留现有代理时选「不管理代理」，依次点击「保存全部配置」「预览切换计划」「一键切换」。回退当前会话用「恢复本次接管」。两端恢复和 VPN 行为有差异。
+0.5.0 RC 1 目前提供 Windows 源码预览。先在测试机上构建并验证完整安装包。在「客户端与网卡」中选择线路。需要保留现有代理时选「不管理代理」，依次点击「保存全部配置」「预览切换计划」「一键切换」。回退当前会话用「恢复本次接管」。两端恢复和 VPN 行为有差异。
 
 [Mac 完整说明](../tools/network-scenes/README.md) · [Windows 完整说明](../windows/README.md) · [兼容性反馈](../CONTRIBUTING.md) · [私下报告漏洞](../SECURITY.md)
 
@@ -35,10 +35,8 @@ RC 6 目前提供 Windows 源码预览。先在测试机上构建并验证完整
 
 ## 校验 Mac ZIP
 
-在下载目录运行以下命令，将首列结果与下方摘要逐字核对。
+从同一发布页下载 ZIP 和对应的 `.zip.sha256` 文件，保存在同一目录。在该目录运行以下命令，确认 ZIP 文件名后显示 `OK` 再继续。
 
 ```sh
-shasum -a 256 LuoShift-0.4.0-rc.6-macOS-universal-notarized.zip
+shasum -a 256 -c LuoShift-0.5.0-rc.1-macOS-universal-notarized.zip.sha256
 ```
-
-`b13aa08a576f819005612ef3e1bad60d2a80161ab785776034f9c43bd3e144c3`

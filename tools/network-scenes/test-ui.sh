@@ -18,6 +18,6 @@ xcrun swiftc -sdk "$(xcrun --show-sdk-path)" -target "$(uname -m)-apple-macosx13
   -module-cache-path "$PWD/.build/module-cache-xcode" "$dir/main.swift" Sources/{Localization,EngineRunner,AppRoutingView,Workspace,ProxyPreferences,ProxyTypes,NetworkOperations,NetworkDNSAccess,SessionAuthorization,NetworkAccess,NetworkApproval}.swift \
   -framework SystemConfiguration -framework Security -framework ServiceManagement "$dir/RecoveryPreview.swift" Tests/WorkspaceSmoke.swift -o "$app/MacOS/NetworkScenes"
 "$app/MacOS/NetworkScenes" --data-dir "$dir/isolated-test"
-mkdir -p ../../output/verification/0.5.0-dev
-ditto "$dir/screens" ../../output/verification/0.5.0-dev/screens
+mkdir -p ../../output/verification/0.5.0-rc.1
+ditto "$dir/screens" ../../output/verification/0.5.0-rc.1/screens
 rm -rf "$dir"

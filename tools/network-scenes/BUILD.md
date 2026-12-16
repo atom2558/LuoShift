@@ -18,7 +18,7 @@ zsh package.sh
 
 1. 准备脚本从 [python-build-standalone 20261211](https://github.com/astral-sh/python-build-standalone/releases/tag/20261211) 下载固定版本，逐个验证 SHA-256 并保留许可。再次执行使用项目内缓存。更新时需同时复核两个架构、许可清单及系统最低版本。
 2. 构建脚本为两个架构分别编译主程序与辅助程序，合并后签名。未提供签名身份时使用本地临时签名。输出在 `../../output/network-scenes/`，不会安装或替换应用程序目录里的副本。
-3. 界面检查使用单独的测试入口、临时配置和模拟数据，不启动正式网络会话。截图写入 `../../output/verification/0.5.0-dev/screens/`。主窗口最小尺寸为 842 × 550 点。i18n/{zh-Hans,zh-Hant,en,ja}/ 内含各语言的原生界面。测试会检查四套文案键和占位符、语言偏好持久化、切换语言时保留未保存的用户内容，以及对保存场景名称的原样回读。
+3. 界面检查使用单独的测试入口、临时配置和模拟数据，不启动正式网络会话。截图写入 `../../output/verification/0.5.0-rc.1/screens/`。主窗口最小尺寸为 842 × 550 点。i18n/{zh-Hans,zh-Hant,en,ja}/ 内含各语言的原生界面。测试会检查四套文案键和占位符、语言偏好持久化、切换语言时保留未保存的用户内容，以及对保存场景名称的原样回读。
 4. 打包脚本打开真实 ZIP 的解压副本，复核程序和内置扩展的两种架构、签名、版本、引擎文件、无私网默认配置、保存回读和独立恢复进程启动。测试中将 LaunchAgent 输出重定向到临时目录，并模拟 launchctl，不启动系统任务。只有全部通过才写入 `../../output/releases/`，同时生成 SHA-256 校验文件。
 
 可选的本机只读检查会枚举接口和 VPN，使用隔离配置、手动代理模式、空检测目标。它不注册接管会话，不切换网络，也不会打印接口详情。
@@ -58,7 +58,7 @@ zsh build.sh
 zsh package.sh --signed
 ```
 
-仅在获准向 Apple 提交时，使用系统钥匙串中已有配置的名称设置 LUOSHU_NOTARY_PROFILE，再运行以下命令。该命令向 Apple 发送待审 ZIP。只有 Apple 返回 Accepted 后才会给两个应用附加票据、验证票据与 Gatekeeper、重新压缩并复验。公证结果写入 `output/verification/0.5.0-dev/notary.json`。如提交中断，先用 notarytool 核对历史和提交编号，避免重复提交。
+仅在获准向 Apple 提交时，使用系统钥匙串中已有配置的名称设置 LUOSHU_NOTARY_PROFILE，再运行以下命令。该命令向 Apple 发送待审 ZIP。只有 Apple 返回 Accepted 后才会给两个应用附加票据、验证票据与 Gatekeeper、重新压缩并复验。公证结果写入 `output/verification/0.5.0-rc.1/notary.json`。如提交中断，先用 notarytool 核对历史和提交编号，避免重复提交。
 
 ```zsh
 zsh package.sh --notarize

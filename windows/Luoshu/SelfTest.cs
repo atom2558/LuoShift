@@ -507,6 +507,18 @@ public static class SelfTest
             var checks = Probes.Run(value.config, scene, value.network).GetAwaiter().GetResult();
             Assert(checks.Count == 4 && checks.All(check => check.Status == "已跳过") && value.network.Resolves == 0);
         });
+        Test("shared VPN and TUN decisions preserve existing connections", () =>
+        {
+            foreach (bool current in new[] { false, true })
+            {
+                Assert(SharedCore.SwitchPlan("保持", current) == (current, false));
+                foreach (string on in new[] { "开启", "连接" })
+                    Assert(SharedCore.SwitchPlan(on, current) == (true, !current));
+                foreach (string off in new[] { "关闭", "断开" })
+                    Assert(SharedCore.SwitchPlan(off, current) == (false, current));
+            }
+            Throws(() => SharedCore.SwitchPlan("invalid", false));
+        });
         Test("shared core validates probe schemes, ports and credentials", () =>
         {
             foreach (string url in new[] { "http://service.example", "https://service.example:65535", "ssh://demo@service.example" })

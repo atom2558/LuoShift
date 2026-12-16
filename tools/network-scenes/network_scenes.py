@@ -340,6 +340,8 @@ def _rule_core():
             raise SceneError(CORE_ERROR)
         core.luoshift_validate_target.argtypes = [ctypes.c_int32] * 4
         core.luoshift_validate_target.restype = ctypes.c_int32
+        core.luoshift_switch_plan.argtypes = [ctypes.c_int32] * 2
+        core.luoshift_switch_plan.restype = ctypes.c_int32
         core.luoshift_probe_dependency.argtypes = [ctypes.c_int32] * 3
         core.luoshift_probe_dependency.restype = ctypes.c_int32
         return core
@@ -653,6 +655,14 @@ def target_proxies(profile, state):
     return target
 
 
+def switch_plan(action, current):
+    request = {"keep": 0, "off": 1, "on": 2}.get(action, -1)
+    result = _rule_core().luoshift_switch_plan(request, int(current))
+    if result not in (0, 1, 2, 3, 6, 7):
+        raise SceneError(CORE_ERROR)
+    return bool(result & 1), bool(result & 2)
+
+
 def desired_state(profile, state):
     validate_profile(profile)
     profile = resolve_preset_vpns(profile, state)
@@ -661,8 +671,9 @@ def desired_state(profile, state):
         if action == "on" and service_id not in available:
             name = profile.get("vpnNames", {}).get(service_id, service_id)
             raise SceneError("场景要求连接的 VPN 服务已不存在，请重新选择 " + name)
-    managed_ids = sorted(key for key, action in profile.get("vpns", {}).items()
-                          if action != "keep" and key in available)
+    intents = {key: switch_plan(profile.get("vpns", {}).get(key, "keep"), vpn["status"] == "Connected")
+               for key, vpn in available.items()}
+    managed_ids = sorted(key for key, (_, managed) in intents.items() if managed)
     if any(available[key]["status"] not in ("Connected", "Disconnected") for key in managed_ids):
         raise SceneError("VPN 正在连接或断开，请等待完成后重试。")
     order = [s["name"] for s in state["services"]]
@@ -679,7 +690,7 @@ def desired_state(profile, state):
         if profile["tun"] == "on" and not state["clash"]:
             raise SceneError("请先启动代理客户端并连接控制接口，再启用 TUN 场景。")
         if state["clash"]:
-            clash["tun"] = profile["tun"] == "on"
+            clash["tun"], _ = switch_plan(profile["tun"], bool(state["clash"].get("tun")))
     if controlled and profile["clashMode"] != "keep":
         if not state["clash"]:
             raise SceneError("代理控制接口当前不可用，请先启动客户端，或将代理规则模式设为保持。")
@@ -692,8 +703,7 @@ def desired_state(profile, state):
             raise SceneError("专网网关当前未走已连接的有线接口，请先连接有线网络。")
         if is_wifi(wired[0]):
             raise SceneError("专网网关当前指向 Wi-Fi，请先检查两个网络是否使用了重叠网段。")
-    vpn_targets = {vpn["id"]: (vpn["status"] == "Connected" if profile.get("vpns", {}).get(vpn["id"], "keep") == "keep"
-                   else profile["vpns"][vpn["id"]] == "on") for vpn in state["vpns"]}
+    vpn_targets = {key: target for key, (target, _) in intents.items()}
     extra_routes = []
     wired_hosts = set()
     if profile["dedicated"]:

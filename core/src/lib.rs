@@ -48,9 +48,39 @@ pub extern "C" fn luoshift_probe_dependency(explicit: i32, matched: i32, loopbac
     }
 }
 
+/// A keep request never acquires ownership. Explicit requests stay managed
+/// even when already satisfied, but must not trigger another sign-in.
+/// Input: 0 keep, 1 off, 2 on. Output bits: target on, managed, change needed.
+#[allow(unsafe_code)]
+#[no_mangle]
+pub extern "C" fn luoshift_switch_plan(request: i32, current: i32) -> i32 {
+    if !(0..=1).contains(&current) || !(0..=2).contains(&request) {
+        return -1;
+    }
+    if request == 0 {
+        return current;
+    }
+    let target = request - 1;
+    target | 2 | ((current ^ target) << 2)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn explicit_ownership_and_no_redundant_switches() {
+        for (request, expected) in [(0, [0, 1]), (1, [2, 6]), (2, [7, 3])] {
+            for current in 0..=1 {
+                assert_eq!(
+                    luoshift_switch_plan(request, current),
+                    expected[current as usize]
+                );
+            }
+        }
+        assert_eq!(luoshift_switch_plan(3, 1), -1);
+        assert_eq!(luoshift_switch_plan(0, -1), -1);
+    }
 
     #[test]
     fn dependency_precedence() {

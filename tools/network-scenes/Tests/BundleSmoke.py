@@ -42,6 +42,8 @@ def verify_core(resources):
 import sys
 sys.path.insert(0, sys.argv[1])
 import network_scenes as engine
+assert engine.switch_plan("keep", True) == (True, False)
+assert engine.switch_plan("off", True) == (False, True)
 assert engine._rule_core().luoshift_abi_version() == 1
 assert engine.probe_dependency({"url":"http://localhost", "dependency":"auto"}, {}) == "always"
 """, resources])
@@ -53,7 +55,7 @@ def verify(bundle):
     app_info = plistlib.loads((content / "Info.plist").read_bytes())
     assert app_info["LSMinimumSystemVersion"] == "13.0"
     assert app_info["CFBundleShortVersionString"] == "0.5.0"
-    assert app_info["CFBundleVersion"] == "5000"
+    assert app_info["CFBundleVersion"] == "5001"
     label = "local.cofl.network-scenes.network-helper"
     job = content / "Library/LaunchDaemons" / (label + ".plist")
     daemon = content / "MacOS/LuoshuNetworkHelper"
