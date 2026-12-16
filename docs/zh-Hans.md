@@ -4,7 +4,17 @@
 
 络枢是一款免费开源的网络场景工具。你可以让办公系统走有线专网，同时保留 Wi-Fi 上网。网络、VPN 客户端和账号由你自行准备。请只在获准管理的设备和网络上使用。
 
+[场景教程](https://luoshift.coflhub.com/guides/) · [反馈问题或兼容性](https://github.com/zcofl/LuoShift/issues/new/choose)
+
 ## 安装 Mac 候选版
+
+首次安装也可以使用项目的 Homebrew Tap。以下命令会安装候选版和恢复工具。已手动安装的用户请继续用 ZIP 升级，避免重复安装。
+
+```sh
+brew install --cask zcofl/tap/luoshift
+```
+
+### 手动安装
 
 1. 从[官方发布页](https://github.com/zcofl/LuoShift/releases/tag/v0.5.0-rc.2)下载已签名、公证的通用 ZIP，适用于 macOS 13 及以上的 Apple 芯片和 Intel 电脑。先按文末说明核对 SHA-256。校验不符或系统无法验证开发者时，请停止安装。
 2. 升级前退出旧版，处理待恢复事项，并妥善备份 `~/Library/Application Support/NetworkScenes/`。同一时间只运行一个版本。

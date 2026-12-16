@@ -4,7 +4,7 @@ Useful contributions include VPN compatibility observations, recovery regression
 
 ## Report a compatibility issue
 
-Search [existing issues](https://github.com/zcofl/LuoShift/issues) first. For vulnerabilities use [private reporting](SECURITY.md). For other problems, copy these prompts into a new issue.
+Search [existing issues](https://github.com/zcofl/LuoShift/issues) first. For vulnerabilities use [private reporting](SECURITY.md). Use the [issue forms](https://github.com/zcofl/LuoShift/issues/new/choose) for bugs, compatibility results and feature ideas. Share only what you observed. A useful example is “Mac on Wi-Fi and Ethernet, VPN connected, Keep selected. Preview showed no VPN change. Switch and quit untested.”
 
 - What did you want the profile to do?
 - OS version, CPU architecture, app version, official or local build
@@ -15,6 +15,12 @@ Search [existing issues](https://github.com/zcofl/LuoShift/issues) first. For vu
 - Minimal steps using fictional labels and reserved example addresses
 
 Leave out account identifiers, company names, routes to real services, IP addresses, secrets, configuration exports and raw logs. A compatibility report describes a tested environment, not universal support for a vendor or protocol.
+
+## First contribution
+
+Browse [good first issues](https://github.com/zcofl/LuoShift/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or the [roadmap](ROADMAP.md). You can improve the [four user guides](docs) or test the [shared examples](shared/README.md) without changing a network. For edits to a guide, check the corresponding client labels and open the links in the rendered Markdown.
+
+欢迎用中文提交问题或改进建议。兼容性反馈可以只写已观察到的结果，请勿为了复现问题再次操作生产网络。首次贡献可以从校对四种语言的使用指南或补充虚构测试案例开始。
 
 ## Submit a change
 

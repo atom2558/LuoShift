@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a vulnerability privately · 私下报告漏洞
+    url: https://github.com/zcofl/LuoShift/security/advisories/new
+    about: Please keep security details out of public issues. See SECURITY.md if this form is unavailable.
+  - name: Guides · 使用指南
+    url: https://luoshift.coflhub.com/en/guides/
+    about: Check setup steps, examples and recovery options in your language.

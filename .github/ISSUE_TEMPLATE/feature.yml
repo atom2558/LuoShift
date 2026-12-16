@@ -1,0 +1,24 @@
+name: Feature request · 功能建议
+description: Describe a task you cannot complete and what would help.
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public report. Use fictional examples only. Keep logs, screenshots, addresses, profiles and credentials private.
+        这里的内容会公开。请使用虚构示例，勿贴日志、截图、真实地址、配置或凭据。
+        English · 简体中文 · 繁體中文 · 日本語
+  - type: textarea
+    id: problem
+    attributes:
+      label: Platform, goal and current obstacle · 平台、目标与当前困难
+      placeholder: On Mac I switch between two desks with different adapters…
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would success look like? · 希望达到的效果
+      description: Include what must stay unchanged and how to undo any network changes.
+    validations:
+      required: true

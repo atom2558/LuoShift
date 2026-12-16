@@ -1,0 +1,32 @@
+name: Bug report · 问题反馈
+description: Report a reproducible problem with the app, installer or documentation.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Use fictional examples only. No logs, screenshots, configuration files, addresses, tokens or account details. [Report vulnerabilities privately](https://github.com/zcofl/LuoShift/security/advisories/new).
+        这里的内容会公开。请只用虚构示例，勿贴日志、截图、配置、真实地址、令牌或账户信息。漏洞请私下报告。
+        English · 简体中文 · 繁體中文 · 日本語
+  - type: input
+    id: environment
+    attributes:
+      label: OS, processor, app version and installation method · 系统、处理器、版本与安装方式
+      placeholder: macOS 15, Apple silicon, 0.5.0 RC 2, ZIP
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps · 复现步骤
+      description: Describe what you already saw. Do not repeat a disruptive switch.
+      placeholder: Create a profile, leave VPN on Keep, save, open Review & Switch…
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results · 预期与实际结果
+      description: If the network changed, was recovery available and did it work?
+    validations:
+      required: true

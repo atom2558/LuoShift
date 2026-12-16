@@ -4,7 +4,17 @@
 
 LuoShift は無料のオープンソースのネットワーク管理ツールです。社内システムへの接続には有線 LAN を使いながら、インターネットには Wi-Fi で接続する、といった設定をプロファイルに保存できます。VPN クライアントとアカウントはご自身で用意し、管理を許可された環境でのみお使いください。
 
+[設定例](https://luoshift.coflhub.com/ja/guides/) · [不具合・互換性の報告](https://github.com/zcofl/LuoShift/issues/new/choose)
+
 ## Mac 版リリース候補のインストール
+
+初めてインストールする場合は、プロジェクトの Homebrew Tap からリリース候補版と復元ツールをまとめて導入できます。すでに手動でインストールした場合は、重複を避けるため引き続き ZIP で更新してください。
+
+```sh
+brew install --cask zcofl/tap/luoshift
+```
+
+### 手動インストール
 
 1. [公式リリース](https://github.com/zcofl/LuoShift/releases/tag/v0.5.0-rc.2)から署名および Apple の公証済みのユニバーサル ZIP を取得します。macOS 13 以降の Apple シリコンと Intel 搭載 Mac が対象です。末尾の手順で SHA-256 を確認してください。一致しない場合や開発元を確認できない場合はインストールを中止します。
 2. アップデートする場合は旧版を終了し、保留中の復元を済ませます。`~/Library/Application Support/NetworkScenes/` を安全な場所にバックアップしてください。複数のバージョンを同時に起動しないでください。

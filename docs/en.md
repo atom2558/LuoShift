@@ -4,7 +4,17 @@
 
 Use profiles to reach work services over private Ethernet while keeping Wi-Fi available for the internet. LuoShift is free and open source. Supply your own networks, VPN clients and accounts. Only change settings or test services you are authorized to manage.
 
+[Setup guides](https://luoshift.coflhub.com/en/guides/) · [Report a bug or compatibility result](https://github.com/zcofl/LuoShift/issues/new/choose)
+
 ## Install the Mac release candidate
+
+For a fresh install, the project Homebrew tap installs both the release candidate and the recovery app. If you installed manually, continue upgrading with the ZIP to avoid duplicate copies.
+
+```sh
+brew install --cask zcofl/tap/luoshift
+```
+
+### Manual installation
 
 1. Download the [signed and notarized universal ZIP](https://github.com/zcofl/LuoShift/releases/tag/v0.5.0-rc.2) for macOS 13 or later, on Apple silicon or Intel. Check the filename and SHA-256 below before extracting. Stop if they differ or macOS cannot verify the developer.
 2. When upgrading, quit the older copy and resolve pending recovery tasks. Back up `~/Library/Application Support/NetworkScenes/` privately. Run only one version at a time.

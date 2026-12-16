@@ -4,7 +4,17 @@
 
 絡樞是免費開源的網路管理工具。你可以讓辦公系統透過有線專網連線，同時使用 Wi-Fi 上網。網路、VPN 軟體和帳號須自行準備。請只在獲准管理的裝置和網路上使用。
 
+[情境教學](https://luoshift.coflhub.com/zh-Hant/guides/) · [問題與相容性回報](https://github.com/zcofl/LuoShift/issues/new/choose)
+
 ## 安裝 Mac 候選版
+
+首次安裝也可以使用專案的 Homebrew Tap。以下指令會安裝候選版與復原工具。若已手動安裝，請繼續使用 ZIP 更新，避免重複安裝。
+
+```sh
+brew install --cask zcofl/tap/luoshift
+```
+
+### 手動安裝
 
 1. 從[官方發布頁](https://github.com/zcofl/LuoShift/releases/tag/v0.5.0-rc.2)下載已簽署並通過 Apple 公證的通用 ZIP，適用於 macOS 13 以上的 Apple 晶片及 Intel 電腦。請先依文末說明核對 SHA-256。若校驗不符或無法驗證開發者，請停止安裝。
 2. 升級前先結束舊版，處理待恢復項目，並妥善備份 `~/Library/Application Support/NetworkScenes/`。請勿同時執行兩個版本。

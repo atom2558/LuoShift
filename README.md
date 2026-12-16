@@ -1,12 +1,28 @@
-<p align="center"><img src="apps/macos/assets/network-scenes-icon.png" width="116" alt="LuoShift"></p>
+<p align="center"><img src="apps/macos/assets/network-scenes-icon.png" width="92" alt=""></p>
 
 # LuoShift · 络枢
 
-**Keep Wi-Fi online while reaching a private network over Ethernet.** Save network settings as profiles, review exactly what will change, and check whether the services you need respond.
+**Use Wi-Fi for the internet and Ethernet for your office network on Mac.** Save routes, proxy settings and VPN actions in a profile. Preview the changes before you switch.
+
+[Download for macOS 13+](https://github.com/zcofl/LuoShift/releases/tag/v0.5.0-rc.2) · [Setup guides](https://luoshift.coflhub.com/en/guides/) · [Website](https://luoshift.coflhub.com/) · [Windows source preview](packaging/windows/BUILD.md)
 
 [简体中文](docs/zh-Hans.md) · [繁體中文](docs/zh-Hant.md) · [English](docs/en.md) · [日本語](docs/ja.md)
 
-[Website](https://luoshift.coflhub.com/) · [Free Mac download](https://github.com/zcofl/LuoShift/releases/tag/v0.5.0-rc.2) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+![LuoShift for Mac showing an example network profile](docs/media/demo.gif)
+
+[Watch the MP4](https://luoshift.coflhub.com/assets/demo/en/demo.mp4) · Native Mac test screens with sample data. The demo illustrates the interface without changing a live network.
+
+## Install on Mac
+
+For a fresh install with Homebrew, use the project tap to install the release candidate and its recovery app.
+
+```sh
+brew install --cask zcofl/tap/luoshift
+```
+
+Prefer a manual install? [Verify the signed ZIP and copy both apps](docs/en.md). If you installed manually before, keep using the ZIP for upgrades. Resolve pending recovery, quit the old copy and back up your settings before replacing it. Avoid installing two copies.
+
+**First try** · In Overview, create a profile with **+**, leave VPN and proxy on **Keep** and save. Open **Review & Switch…** to inspect the plan, then cancel to leave your connection unchanged.
 
 ## A profile for the office
 
@@ -27,6 +43,12 @@ LuoShift works with VPN clients you already use. Bring your own access, profiles
 - **Checks** probe HTTP, HTTPS or SSH destinations you choose. A response alone cannot verify login or every app’s network path.
 - **Recovery** helps undo managed changes. On Mac, normal quit preserves current VPN connections. Explicit full recovery may require authentication.
 - **Mac integrations** include selected app routing through compatible third-party proxy controllers. Behavior depends on the client, its permissions and the network policy.
+
+## Help improve LuoShift
+
+[Report a bug, client compatibility or feature request](https://github.com/zcofl/LuoShift/issues/new/choose) · [Roadmap](ROADMAP.md) · [Good first issues](https://github.com/zcofl/LuoShift/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [Contributing](CONTRIBUTING.md)
+
+Reports in English, 简体中文, 繁體中文 and 日本語 are welcome. Describe the outcome with fictional examples. Keep logs, addresses, profiles and credentials private. [Report security issues privately](SECURITY.md).
 
 ## Repository layout
 
