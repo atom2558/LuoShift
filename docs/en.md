@@ -33,7 +33,16 @@ Open **Overview** and press ⌘R. Create a profile with **+**, leave VPN and pro
 
 ## Undo and quit
 
-**Network recovery → Undo Last Switch** attempts to return to the previous settings. Turning off a routing option alone can leave previously applied routes in place. Closing the window keeps the app running in the menu bar. ⌘Q preserves the current VPN state while cleaning up managed settings. If cleanup fails, keep the recovery record and retry later or use LuoShift Recovery. An explicit full restore can affect VPNs and require sign-in.
+On Mac, closing the window is not the same as quitting LuoShift or undoing a switch:
+
+| If you want to… | Use this action | What happens |
+| --- | --- | --- |
+| Hide the window | Close the main window | LuoShift keeps running in the menu bar. Reopen the window from the menu bar or with ⌘0. |
+| Exit LuoShift | Press ⌘Q | LuoShift keeps the current VPN connection state while cleaning up managed settings. macOS may ask for administrator approval. |
+| Undo the last profile switch | **Network recovery → Undo Last Switch** | LuoShift attempts to return to the settings from before that switch. Turning off a routing option alone can leave previously applied routes in place. |
+| Restore the network to before LuoShift took over | Choose an explicit full restore | This can change which VPNs are connected and may require VPN sign-in. |
+
+If cleanup fails, keep the recovery record and retry later or use LuoShift Recovery. Finish any pending cleanup before switching profiles again.
 
 ## Windows 11 x64
 
