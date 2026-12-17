@@ -1,5 +1,6 @@
 """Validate shared examples with python3 and jsonschema >= 4.18."""
 from copy import deepcopy
+from itertools import product
 import json
 from pathlib import Path
 from jsonschema import Draft202012Validator
@@ -17,10 +18,44 @@ def validator(name):
     return Draft202012Validator(schema)
 
 
-if __name__ == "__main__":
+def check_recovery_combinations(rows):
+    expected = set(product((False, True), repeat=3))
+    seen = {}
+    duplicates = []
+    for index, row in enumerate(rows):
+        triple = (row["automatic"], row["original"], row["current"])
+        if triple in seen:
+            duplicates.append((triple, seen[triple], index))
+        else:
+            seen[triple] = index
+    missing = sorted(expected - seen.keys())
+    problems = []
+    if duplicates:
+        details = ", ".join(
+            f"(automatic={t[0]}, original={t[1]}, current={t[2]}) at rows {first} and {dup}"
+            for t, first, dup in duplicates
+        )
+        problems.append(f"duplicate input triples: {details}")
+    if missing:
+        details = ", ".join(
+            f"(automatic={t[0]}, original={t[1]}, current={t[2]})" for t in missing
+        )
+        problems.append(f"missing input triples: {details}")
+    if problems:
+        raise ValueError(
+            "recovery.json must contain each (automatic, original, current) triple once; "
+            + "; ".join(problems)
+        )
+
+
+def main():
     cases = validator("decisions")
     for name in ("probes", "recovery"):
-        cases.validate(read(f"fixtures/{name}.json"))
+        rows = read(f"fixtures/{name}.json")
+        cases.validate(rows)
+        if name == "recovery":
+            check_recovery_combinations(rows)
+
     profile = validator("profile")
     office = read("fixtures/profile.json")
     profile.validate(office)
@@ -32,3 +67,7 @@ if __name__ == "__main__":
         if profile.is_valid(invalid):
             raise ValueError("Unsafe profile was accepted")
     print("Shared profiles, probes and recovery examples passed")
+
+
+if __name__ == "__main__":
+    main()
